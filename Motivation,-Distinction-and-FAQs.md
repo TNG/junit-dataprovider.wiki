@@ -52,11 +52,6 @@ Motivation and distinction
 
 [Eclipse]: http://eclipse.org/
 
-#### May I move a junit-dataprovider into a separate class?
-
-> Of course, just move it to any from the test case accessible class and annotate it as usual with
-> properly and use it with additionally specifying the location, see [Usage examples](#usage-examples).
-
 #### Why must a ```@Dataprovider``` be static while similar [junitparams](https://code.google.com/p/junitparams/) does allow it non-static?
 
 > To answer this question we have to look into the internal implementation of [JUnit][]. Its first step is to determine
