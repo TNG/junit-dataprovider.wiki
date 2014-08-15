@@ -1,4 +1,4 @@
-All version binaries, sources and javadocs can be found via [Repository Search Engine](http://search.maven.org/#search|gav|1|g%3A%22com.tngtech.java%22%20AND%20a%3A%22junit-dataprovider%22).
+All version binaries, sources and javadocs can be found via [Central Repository Search Engine](http://search.maven.org/) [here](http://search.maven.org/#search|gav|1|g%3A%22com.tngtech.java%22%20AND%20a%3A%22junit-dataprovider%22).
 
 ### [v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (???)
 
