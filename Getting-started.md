@@ -1,7 +1,8 @@
 Requirements
 -----------
 
-This JUnit dataprovider requires JUnit in version 4.8.2+ (see
+The [junit-dataprovider][] requires a [JVM][]-compatible development environment, such as [Java][], [Groovy][], [Scala][], ... 
+Furthermore, you have to provide [JUnit][] in version 4.8.2+ as dependency (see
 [junit-dep-4.8.2](http://search.maven.org/#artifactdetails|junit|junit-dep|4.8.2|jar)
 / [junit-4.8.2](http://search.maven.org/#artifactdetails|junit|junit|4.8.2|jar)).
 
@@ -71,8 +72,8 @@ dependencies {
     </dependencies>
 ```
 
-Simple usage example
---------------------
+Usage
+-----
 
 After including one of the above excerpts in your build file and refreshing your IDE, you simple can create a new [JUnit][] test and use the [junit-dataprovider][]:
 
@@ -115,5 +116,9 @@ public class DataProviderTest {
 ```
 For more features and customization possiblities, see [Features](Features).
 
-[JUnit]: http://junit.org/
 [junit-dataprovider]: ..
+[JVM]: http://de.wikipedia.org/wiki/Java_Virtual_Machine
+[Java]: https://www.java.net/
+[Groovy]: http://groovy.codehaus.org/
+[Scala]: http://scala-lang.org/
+[JUnit]: http://junit.org/
