@@ -1,5 +1,8 @@
-[Eclipse][] template
---------------------
+Eclipse template
+----------------
+
+You can add this template to [Eclipse][] by open its preferences and go to ```Java -> Editor -> Templates``. Click ```New...``` on the right side and enter the following:
+
 
 * Name:                     dataProvider
 * Context:                  Java type members
