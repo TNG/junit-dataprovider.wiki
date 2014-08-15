@@ -1,6 +1,7 @@
-Below you can find code examples and descriptive screenshots for all supported features. All the code below can be found in 
-* [DataProviderJavaAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java) and [StringDataProvider.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/StringDataProvider.java), or
+Below you can find code examples for all supported features. You can find most of the code examples below and a lot further in 
+* [DataProviderJavaAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java) and [StringDataProvider.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/StringDataProvider.java), as well as
 * [DataProviderGroovyAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/groovy/com/tngtech/test/java/junit/dataprovider/DataProviderGroovyAcceptanceTest.java).
+
 
 Array syntax
 ------------
@@ -114,7 +115,7 @@ You can also use the ```String``` syntax in a separate ```@DataProvider``` metho
     }
 ```
 
-This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitParams).
+This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitParams) and [@janschaefer](/janschaefer).
 
 
 ### List syntax
@@ -286,7 +287,7 @@ If you want to customize the test method names because they are too long or shou
 </table>
 
 But be aware of using this feature, as it may break the following other features:
-* Running all tests for one dataprovider and jumping to a test method by double-clicking it does only work if the custom ```@DataProvider#format()``` starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier, e.g. ```" "```, ```"["```, ```"("```, ```":"```, or ```"-"```.
+* Running all tests for one dataprovider (in various IDEs) and jumping to a test method by double-clicking it (in [Eclipse](http://eclipse.org/)) does only work if the custom ```@DataProvider#format()``` starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier, e.g. ```" "```, ```"["```, ```"("```, ```":"```, or ```"-"```.
 * If test method names are not unique within its class, it can cause indeterministic behavior!
 
 ```java
@@ -319,7 +320,6 @@ But be aware of using this feature, as it may break the following other features
 
 The result in ```[...]/TEST-com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest.xml``` would look like:
 
-
 ```xml
   <testcase name="testMultiply: 0 * 0 == 0"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.058"/>
   <testcase name="testMultiply: -1 * 0 == 0"  classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
@@ -334,9 +334,74 @@ The result in ```[...]/TEST-com.tngtech.test.java.junit.dataprovider.DataProvide
   <testcase name="testMultiply: 6 * 7 == 42"  classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.001"/>
 ```
 
+For more information about the default placeholders, see [DataProvider.java](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProvider.java).
+If you want to further customize the test method name, you can implement and add your own placeholder as following:
+
+```java
+public class StripParameterLengthPlaceholder extends ParameterPlaceholder {
+    private final int maxLength;
+
+    public StripParameterLengthPlaceholder(int maxLength) {
+        this.maxLength = maxLength;
+    }
+
+    @Override
+    protected String formatAll(Object[] parameters) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < parameters.length; i++) {
+            String formattedParameter = format(parameters[i]);
+            if (formattedParameter.length() > maxLength) {
+                stringBuilder.append(formattedParameter.substring(0, maxLength - 5));
+                stringBuilder.append("...");
+                stringBuilder.append(formattedParameter.substring(formattedParameter.length() - 5));
+            } else {
+                stringBuilder.append(formattedParameter);
+            }
+            if (i < parameters.length - 1) {
+                stringBuilder.append(", ");
+            }
+        }
+        return stringBuilder.toString();
+    }
+}
+```
+
+```java
+    @BeforeClass
+    public static void setup() {
+        Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));
+    }
+    
+    @AfterClass
+    public static void teardown() {
+        Placeholders.reset();
+    }
+
+    @Test
+    // @formatter:off
+    @DataProvider({
+        "veryVeryLongMethodNameWhichMustBeStripped,                                      null, false",
+        "veryVeryLongMethodNameWhichMustBeStripped,                                          , false",
+        "veryVeryLongMethodNameWhichMustBeStripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
+        "veryverylongmethodnamewhichmustbestripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
+        "veryVeryLongMethodNameWhichMustBeStripped, veryverylongmethodnamewhichmustbestripped,  true"
+    })
+    // @formatter:on
+    public void testEqualsIgnoreCase(String methodName1, String methodName2, boolean expected) {
+        // Expected:
+        assertThat(methodName1.equalsIgnoreCase(methodName2)).isEqualTo(expected);
+    }
+```
+
+For the full example, see [CustomPlaceholderAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/CustomPlaceholderAcceptanceTest.java).
+
+*Note:* If you want to globally add ```Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));```, you can better do it within a static initializer in a test base class.
+
 
 Access ```FrameworkMethod``` within ```@DataProvider```
 -------------------------------------------------------
+
+*Since:* [v1.8.0](/TNG/junit-dataprovider/wiki/Release-Notes#v180-11-jul-2014)
 
 ```java
     @Retention(RetentionPolicy.RUNTIME)
@@ -368,16 +433,18 @@ Access ```FrameworkMethod``` within ```@DataProvider```
     }
 ```
 
-### Utility methods
+Thanks to [@barancev](/barancev) for the pull request ([#28](/TNG/junit-dataprovider/pull/28)).
 
-To be able to use the full power of these utility methods, add
-```com.tngtech.java.junit.dataprovider.DataProviders.*``` as [Eclipse][] type favorite.
+
+Utility methods
+---------------
+
+*Since:* [v1.9.0](./Release-Notes#v190-15-aug-2014)
+
+To be able to use the full power of these utility methods, add ```com.tngtech.java.junit.dataprovider.DataProviders.*``` as [Eclipse][] type favorite (via ```Preferences -> Java -> Editor -> Content Assist -> Favorites``` and ```New Type...```.
 
 ```java
     import static com.tngtech.java.junit.dataprovider.DataProviders.*;
-
-    import java.math.RoundingMode;
-
 
     @DataProvider
     public static Object[][] dataProviderAdd() {
@@ -401,9 +468,7 @@ To be able to use the full power of these utility methods, add
 
     @DataProvider
     public static Object[][] dataProviderRoundingMode() {
-        return testForEach(RoundingMode.class);
+        return testForEach(java.math.RoundingMode.class);
     }
 ```
-
-*Note:* Further examples can be found in [DataProviderJavaAcceptanceTest.java](/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java).
-
+Inspired by [@michaeladler](/michaeladler).
