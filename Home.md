@@ -15,7 +15,7 @@ compared to all the existing [JUnit features](https://github.com/junit-team/juni
 Table of Contents
 -----------------
 
-* [Motivation and distinction](#todo)
+* [Motivation and distinction](./Motivation,-Distinction-and-FAQs)
 * [Requirements](#todo)
 * [Download](#todo)
 * [Features](#todo)
