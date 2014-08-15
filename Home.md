@@ -12,21 +12,18 @@ dataprovider (see [here](http://testng.org/doc/documentation-main.html#parameter
 runner for [JUnit](https://github.com/junit-team/junit) having a simplified syntax
 compared to all the existing [JUnit features](https://github.com/junit-team/junit/wiki).
 
-Table of Contents
+
+More information
 -----------------
 
 * [Motivation and distinction](./Motivation,-Distinction-and-FAQs)
 * [Getting started](./Getting-started)
-* [Features](./Features)
-    * [Array syntax](#todo)
-    * [String syntax](#todo)
-    * [List syntax](#todo)
-    * [Let ```@DataProvider``` directly providing test data](#todo)
-    * [Customize test method name](#todo)
-    * [Access ```FrameworkMethod``` within ```@DataProvider``` method](#todo)
-    * [Utility methods](#todo)
-    * [...](#todo)
+* [All Features](./All-Features)
 * [Release Notes](./Release-Notes)
-* [Templates](#todo)
-* [Contributing](#todo)
+* [Eclipse Template](#Eclipse-Template)
 
+
+Contributing
+------------
+
+You are very welcome to contribute by providing a patch/pull request.
