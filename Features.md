@@ -398,8 +398,8 @@ For the full example, see [CustomPlaceholderAcceptanceTest.java](/TNG/junit-data
 *Note:* If you want to globally add ```Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));```, you can better do it within a static initializer in a test base class.
 
 
-Access ```FrameworkMethod``` within ```@DataProvider```
--------------------------------------------------------
+Access ```FrameworkMethod``` in ```@DataProvider```
+---------------------------------------------------
 
 *Since:* [v1.8.0](/TNG/junit-dataprovider/wiki/Release-Notes#v180-11-jul-2014)
 
