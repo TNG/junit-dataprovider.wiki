@@ -15,7 +15,7 @@ Table of contents
     * [Change ```@Dataprovider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location)
     * [```@BeforeClass``` support](/TNG/junit-dataprovider/wiki/Features#beforeclass-support)
     * [Customize test method name](/TNG/junit-dataprovider/wiki/Features#customize-test-method-name)
-    * [Access ```FrameworkMethod``` within ```@DataProvider```](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-within-dataprovider)
+    * [Access ```FrameworkMethod``` in DP](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-within-dataprovider)
     * [Utility methods](/TNG/junit-dataprovider/wiki/Features#utility-methods)
 * [Release Notes](/TNG/junit-dataprovider/wiki/Release-Notes)
 * [Eclipse Template](/TNG/junit-dataprovider/wiki/Eclipse-Template)
