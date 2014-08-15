@@ -1,4 +1,4 @@
-### What is the advantage compared to [JUnit Theories][]?
+#### What is the advantage compared to [JUnit Theories][]?
 
 > Test cases for [JUnit Theories][] are built from all data points whose type matches
 > the method's argument – or even the cross product of all matching data points,
@@ -10,7 +10,7 @@
 > as standalone test case.
 
 
-### Why can I not use [JUnit Theories][] and data points containing [DTO][]s for test cases?
+#### Why can I not use [JUnit Theories][] and data points containing [DTO][]s for test cases?
 
 > Of course, this is also a possible way to use [JUnit Theories][], constructing DTOs for
 > every single data point causes a lot of [boiler plate](http://en.wikipedia.org/wiki/Boilerplate_%28text%29)
@@ -18,7 +18,7 @@
 > feature of [JUnit Theories][], where you additionally need a custom Annotation and a class...
 
 
-### But why does [JUnit][] not support data providers?
+#### But why does [JUnit][] not support data providers?
 
 > They do, having another name for it, tough, just see [Parameterized][].
 > The advantage of this concept is surely that it is completely
@@ -32,14 +32,14 @@
 > more than one test method).
 
 
-### Is it possible to execute a junit-dataprovider test method for a single test data row?
+#### Is it possible to execute a junit-dataprovider test method for a single test data row?
 
 > Unfortunately this is not possible directly expect if the other test data rows are commented out
 > in the source code. The rerun of a single test data row, though, is working, if e.g. in [Eclipse][]
 > you right click the test to be executed and choose run/debug.
 
 
-### Why must a ```@Dataprovider``` be static while similar [junitparams](https://code.google.com/p/junitparams/) does allow it non-static?
+#### Why must a ```@Dataprovider``` be static while similar [junitparams](https://code.google.com/p/junitparams/) does allow it non-static?
 
 > To answer this question we have to look into the internal implementation of [JUnit][]. Its first step is to determine
 > all test methodes to run, before validating and filtering it. At this points of execution, though, no instance of the
