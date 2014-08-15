@@ -1,0 +1,82 @@
+### [v1.9.0](todo) (???)
+
+* improved error messages ([#31](../issues/21))
+* added some helpful utility methods ([#21](../issues/21))
+* made test name customizable via ```@DataProvider#format()``` ([#30](../issues/30))
+* executing ```@BeforeClass``` before ```@DataProvider``` methods ([#22](../issues/22))
+* ...
+
+
+### v1.8.0 (11-Jul-2014)
+
+* added ```splitBy```, ```convertNulls``` and ```trimValues```` parameter to ```@DataProvider``` ([#24](../issues/24))
+* more fault tolerant filtering instead of explicitly maintain a black or white list ([#27](../issues/27))
+* ```@DataProvider``` method can now optionally access corresponding ```FrameworkMethod``` via parameter ([#28](../issues/28))
+
+
+### v1.7.0 (20-Jun-2014)
+
+* implemented [#20](../issues/20) to use ```@DataProvider``` directly providing test data for test method
+* support any type which have a singl-argument ```String``` constructor for ```String[]``` data provider ([#26](../issues/26))
+* removed some internal technical debts by refactoring ([#23](../issues/23)) and ([#25](../issues/25))
+
+
+### v1.6.0 (26-Apr-2014)
+
+* fixed bug in fix [#16](../issues/16) using IntelliJ ([#18](../issues/18) with merge [#19](../issues/19))
+* added support for ```List<List<Object>>``` besides ```Object[][]``` for languages with native ```List``` support ([#17](../issues/17))
+
+
+### v1.5.2 (10-Mar-2014)
+
+* fixed ```IllegalArgumentException``` if using maven with category filter ([#16](../issues/16))
+
+
+### v1.5.1 (07-Mar-2014)
+
+* adjusted depedencies of uploaded 'pom.xml' (especially for JUnit => 'provided') ([#15](../issues/15))
+* fixed that ```DataProviderRunner``` is incompatible with ```Categories``` ([#14](../issues/14))
+* added LICENSE.TXT with Apache License 2.0 ([#13](../issues/13))
+* fixed MANIFEST.MF
+* better error message for not parsable filter
+
+
+### v1.5.0 (03-May-2013)
+
+* added ability that data provider is located in a completely different class
+
+
+### v1.4.1 (02-May-2013)
+
+* fixed ```ClassCastException``` in ```formatParameter``` if array is of primitive type
+
+
+### v1.4.0 (01-May-2013)
+
+* fixed issue with ability to run single junit-dataprovider row/method ([#11](../issues/11))
+*  fixed appearence of "unrooted test" in JUnit Eclipse plugin ([#7](../issues/7))
+
+
+### v1.3.0 (28-Apr-2013)
+
+* ability to run single junit-dataprovider row/method ([#9](../issues/9))
+* always show all parameters of junit-dataprovider in test method name ([#8](../issues/8))
+* set username/password for MavenCentral conditionally ([#6](../issues/6))
+
+
+### v1.2.0 (07-Mar-2013)
+
+* enabled compatibility to junit v4.8.2
+* added conditional signing [#4](../issues/4)
+
+
+### v1.1.0 (02-Mar-2013)
+
+* removed flag whether last parameter is an expected value
+* refactoring that junt-dataprovider is testable and added a lot of tests
+* transfered code to [TNG](https://github.com/TNG) ([#1](../issues/1), [#2](../issues/2) and [#3](../issues/3))
+
+
+### v1.0.0 (22-Feb-2013)
+
+* initial release
