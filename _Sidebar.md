@@ -1,4 +1,4 @@
-### Table of contents
+#### Table of contents
 
 * [Home](/TNG/junit-dataprovider/wiki)
     * [What is it](/TNG/junit-dataprovider/wiki#what-is-it)
