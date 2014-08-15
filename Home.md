@@ -16,8 +16,8 @@ Table of Contents
 -----------------
 
 * [Motivation and distinction](./Motivation,-Distinction-and-FAQs)
-* [Getting started](#./Getting-started)
-* [Features](#todo)
+* [Getting started](./Getting-started)
+* [Features](./Features)
     * [Array syntax](#todo)
     * [String syntax](#todo)
     * [List syntax](#todo)
@@ -26,7 +26,7 @@ Table of Contents
     * [Access ```FrameworkMethod``` within ```@DataProvider``` method](#todo)
     * [Utility methods](#todo)
     * [...](#todo)
-* [Release notes](#todo)
-* [Template](#todo)
+* [Release notes](./Release-notes)
+* [Templates](#todo)
 * [Contributing](#todo)
 
