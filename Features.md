@@ -154,30 +154,24 @@ class DataProviderTest {
     }
 }
 ```
+
 *Note:* The above example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
 
-Reuse dataprovider
-------------------
+
+Change ```@Dataprovider``` location
+-----------------------------------
+
+*Since:* [v1.5.0](./Release-Notes#v150-03-may-2013)
+
+This feature is especially helpful if you will reuse a ```@DataProvider``` for multiple tests of different classes.
 
 ```java
-import static org.junit.Assert.*;
-
-import org.junit.Test;
-import org.junit.runner.RunWith;
-
-import com.tngtech.java.junit.dataprovider.DataProvider;
-import com.tngtech.java.junit.dataprovider.DataProviderRunner;
-import com.tngtech.java.junit.dataprovider.UseDataProvider;
-
 @RunWith(DataProviderRunner.class)
-public class DataProviderTest {
+public class DataProviderFromOtherLocationTest {
 
     @Test
     @UseDataProvider(value = "dataProviderIsStringLengthGreaterTwo", location = StringDataProvider.class)
     public void testIsStringLengthGreaterThanTwo(String str, boolean expected) {
-
-        // Given:
-
         // When:
         boolean isGreaterThanTwo = (str == null) ? false : str.length() > 2;
 
@@ -208,24 +202,92 @@ public class StringDataProvider {
 ```
 
 
-### ```@BeforeClass``` support
+```@BeforeClass``` support
+--------------------------
 
-*Note*: All static ```@BeforeClass``` setup methods are executed before any data provider such
-that all static fields can be prepared in these test setup methods and smoothly accessed within
-```@DataProvider``` methods.
+*Since:* [v1.9.0](./Release-Notes#v190-15-aug-2014)
+
+All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:
+
+```java
+    private static String emptyString = null;
+    private static String notEmptyString = null;
+
+    @BeforeClass
+    public static void setup() {
+        emptyString = "";
+        notEmptyString = "notEmpty";
+    }
+
+    @DataProvider
+    public static Object[][] dataProviderNotNullStringsSetInBeforeClass() {
+        // @formatter:off
+        return new Object[][] {
+                { emptyString },
+                { notEmptyString },
+        };
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider("dataProviderNotNullStringsSetInBeforeClass")
+    public void testNotNullStringsSetInBeforeClass(String str) {
+        // Expected:
+        assertThat(str != null).isTrue();
+    }
+```
 
 
+Customize test method name
+--------------------------
 
+*Since:* [v1.9.0](./Release-Notes#v190-15-aug-2014)
 
-### Customize test method name
+If you want to customize the test method names because they are too long or should fit a special need for later parsing, you can do this easily by customizing ```@DataProvider```s ```format()```. The following placeholders are provided by default (also see [com.tngtech.java.junit.dataprovider.internal.placeholder](/TNG/junit-dataprovider/tree/master/src/main/java/com/tngtech/java/junit/dataprovider/internal/placeholder):
 
-Using this feature may break the following other features:
-* Running all tests for one data provider does only work if the custom ```@DataProvider#format()```
-starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier,
-e.g. ``` ```, ```[```, ```(```, ```:```, or ```-```.
-* Jumping to a test method by double-clicking in [Eclipse][] does only work if and only if the customized
-test name starts with the method name followed by a character which is not a valid java identifier.
-* If test method names are not unique within its class, it can cause undeterministic behaviour!
+<table>
+<tr>
+<th>Placeholder</th>
+<th>Example</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>```%c```</td>
+<td><i>DataProviderRunnerTest</i></td>
+<td>Simple name of test method class (= [Class#getSimpleName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getSimpleName%28%29))</td>
+</tr>
+<tr>
+<td>```%cc```</td>
+<td><i>com.tngtech.java .junit.dataprovider .DataProviderRunnerTest</i></td>
+<td>Canonical name of test method class (= [Class#getCanonicalName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getCanonicalName%28%29))</td>
+</tr>
+<tr>
+<td>```%m```</td>
+<td><i>testIsEmptyString</i></td>
+<td>Simple name of test method (= [Method#getName()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29))</td>
+</tr>
+<tr>
+<td>```%cm```</td>
+<td><i>com.tngtech.test .java.junit.dataprovider .DataProviderJavaAcceptanceTest
+.testIsEmptyString(java.lang.String) </i></td>
+<td>Complete signature of test method (= [Method#toString()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29))</td>
+</tr>
+<tr>
+<td>```%i```</td>
+<td><i>13</i></td>
+<td>Index of the dataprovider test of current test method (starting at ```0```}). Useful to generate unique
+ method descriptions.</td>
+</tr>
+<tr>
+<td>```%p[x]```</td>
+<td><i>test, &lt;null&gt;, 4</i></td>
+<td>Subscripting all parameters by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number parameters from the beginning or negative (starting from ```-1``` and decrement) to number parameters from the end.
+</tr>
+</table>
+
+But be aware of using this feature, as it may break the following other features:
+* Running all tests for one dataprovider and jumping to a test method by double-clicking it does only work if the custom ```@DataProvider#format()``` starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier, e.g. ```" "```, ```"["```, ```"("```, ```":"```, or ```"-"```.
+* If test method names are not unique within its class, it can cause indeterministic behavior!
 
 ```java
     // ...
@@ -256,6 +318,7 @@ test name starts with the method name followed by a character which is not a val
 ```
 
 The result in ```[...]/TEST-com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest.xml``` would look like:
+
 
 ```xml
   <testcase name="testMultiply: 0 * 0 == 0"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.058"/>
