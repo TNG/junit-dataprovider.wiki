@@ -12,11 +12,10 @@ Table of contents
     * [Array syntax](/TNG/junit-dataprovider/wiki/Features#array-syntax)
     * [String syntax](/TNG/junit-dataprovider/wiki/Features#string-syntax)
     * [List syntax](/TNG/junit-dataprovider/wiki/Features#list-syntax)
+    * [Change ```@Dataprovider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location)
     * [```@BeforeClass``` support](/TNG/junit-dataprovider/wiki/Features#beforeclass-support)
-    * [```@DataProvider``` provides test data](/TNG/junit-dataprovider/wiki/Features#dataprovider-provides-test-data)
     * [Customize test method name](/TNG/junit-dataprovider/wiki/Features#customize-test-method-name)
-    * [Access ```FrameworkMethod``` within dataprovider](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-within-dataprovider)
+    * [Access ```FrameworkMethod``` within ```@DataProvider```](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-within-dataprovider)
     * [Utility methods](/TNG/junit-dataprovider/wiki/Features#utility-methods)
 * [Release Notes](/TNG/junit-dataprovider/wiki/Release-Notes)
 * [Eclipse Template](/TNG/junit-dataprovider/wiki/Eclipse-Template)
-
