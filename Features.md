@@ -159,7 +159,7 @@ class DataProviderTest {
 *Note:* The above example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
 
 
-Change ```@Dataprovider``` location
+Change ```@DataProvider``` location
 -----------------------------------
 
 *Since:* [v1.5.0](./Release-Notes#v150-03-may-2013)
