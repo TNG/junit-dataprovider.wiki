@@ -19,7 +19,7 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 ### [v1.7.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.7.0|jar) (20-Jun-2014)
 
 * implemented [#20](../issues/20) to use ```@DataProvider``` directly providing test data for test method
-* support any type which have a singl-argument ```String``` constructor for ```String[]``` data provider ([#26](../issues/26))
+* support any type which have a single-argument ```String``` constructor for ```String[]``` data provider ([#26](../issues/26))
 * removed some internal technical debts by refactoring ([#23](../issues/23)) and ([#25](../issues/25))
 
 
