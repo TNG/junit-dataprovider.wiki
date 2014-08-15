@@ -1,23 +1,13 @@
-* [Array syntax](#array-syntax)
-* [String syntax](#string-syntax)
-* [List syntax](#list-syntax)
-* [Let ```@DataProvider``` directly providing test data](#let-dataprovider-directly-providing-test-data)
-* [Customize test method name](#customize-test-method-name)
-* [Access ```FrameworkMethod``` within ```@DataProvider``` method](#access-frameworkmethod-within-dataprovider-method)
-* [Utility methods](#utility-methods)
+Below you can find code examples and descriptive screenshots for all supported features. All the code below can be found in 
+* [DataProviderJavaAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java) and [StringDataProvider.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/StringDataProvider.java), or
+* [DataProviderGroovyAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/groovy/com/tngtech/test/java/junit/dataprovider/DataProviderGroovyAcceptanceTest.java).
 
+Array syntax
+------------
 
-***
+*Since:* [v1.0.0](./Release-Notes#v100-22-feb-2013)
 
-
-*Note*: All static ```@BeforeClass``` setup methods are executed before any data provider such
-that all static fields can be prepared in these test setup methods and smoothly accessed within
-```@DataProvider``` methods.
-
-### Array syntax
-
-For example using [Java](https://www.java.com/) and its array syntax:
-
+This was the first use case for [Java](https://www.java.com/) and its native array syntax support:
 
 ```java
 import static org.junit.Assert.*;
@@ -30,7 +20,7 @@ import com.tngtech.java.junit.dataprovider.DataProviderRunner;
 import com.tngtech.java.junit.dataprovider.UseDataProvider;
 
 @RunWith(DataProviderRunner.class)
-public class DataProviderTest {
+public class DataProviderArraySyntaxTest {
 
     @DataProvider
     public static Object[][] dataProviderAdd() {
@@ -46,15 +36,141 @@ public class DataProviderTest {
     @Test
     @UseDataProvider("dataProviderAdd")
     public void testAdd(int a, int b, int expected) {
-        // Given:
-
         // When:
         int result = a + b;
-
 
         // Then:
         assertEquals(expected, result);
     }
+}
+```
+
+
+String syntax
+-------------
+
+*Since:* [v1.7.0](./Release-Notes#v170-20-jun-2014) and further customizable since [v1.8.0](./Release-Notes#v180-11-jul-2014)
+
+If you don't want to maintain two methods for the dataprovider and the test method, you can use the ```String``` syntax. Here, instead of using ```@UseDataProvider``` to point to a method providing test data, you directly
+pass test data using ```@DataProvider``` annotation and its ```#value()``` method to provide an array of regex-separated ```String```s (via ```#splitBy()```; default ```","```). After splitting, each ```String``` value can be trimmed back by spaces (= "``` ```"), tabs (= "```\t```) and line-separator (= "```\n```" or "```\r```") (via ```#trimValues()```; default ```true```). The
+resulting ```String``` is then parsed to its corresponding type in the test method signature. All
+* primitive types (e.g. ```char```, ```boolean```, ```int```), 
+* primitive wrapper types (e.g. ```Long```, ```Double```), 
+* case-sensitive ```Enum``` names, 
+* ```String```s, and 
+* types having single-argument ```String``` constructor 
+are supported.
+The ```String``` ```"null"``` will be passed as ```null``` object or ```"null"``` ```String``` according to ```#convertNulls()``` (default ```true```).
+
+```java
+    // @formatter:off
+    @Test
+    @DataProvider(value = {
+        "               |  0",
+        "a              |  1",
+        "abc            |  3",
+        "veryLongString | 14",
+    }, splitBy = "\\|", trimValues = true)
+    // @formatter:off
+    public void testStringLength2(String str, int expectedLength) {
+        // Expect:
+        assertThat(str.length()).isEqualTo(expectedLength);
+    }
+
+    @Test
+    @DataProvider({ "null", "" })
+    public void testIsEmptyString2(String str) {
+        // When:
+        boolean isEmpty = (str == null) ? true : str.isEmpty();
+
+        // Then:
+        assertThat(isEmpty).isTrue();
+    }
+```
+
+For more information about the ```@DataProvider``` options, see [DataProvider.java](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProvider.java).
+
+You can also use the ```String``` syntax in a separate ```@DataProvider``` method:
+
+```java
+    @DataProvider
+    public static String[] dataProviderFileExistence() {
+        // @formatter:off
+        return new String[] {
+                "src,             true",
+                "src/main,        true",
+                "src/main/java/,  true",
+                "src/test/java/,  true",
+                "test,            false",
+        };
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider("dataProviderFileExistence")
+    public void testFileExistence(File file, boolean expected) {
+        // Expect:
+        assertEquals(expected, file.exists());
+    }
+```
+
+This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitParams).
+
+
+### List syntax
+
+*Since:* [v1.6.0](./Release-Notes#v160-26-apr-2014)
+
+For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machine) which have native ```List``` support, you can use junit-dataprovider's ```List``` syntax:
+
+```groovy
+import static org.assertj.core.api.Assertions.assertThat
+
+import org.junit.Test
+import org.junit.runner.RunWith
+
+import com.tngtech.java.junit.dataprovider.*
+
+@RunWith(DataProviderRunner)
+class DataProviderTest {
+
+    @DataProvider
+    static List<List<Object>> dataProviderBooleanLogicAnd() {
+        // @formatter:off
+        return [
+            [ false,  false,  false ],
+            [ true,   false,  false ],
+            [ false,  true,   false ],
+            [ true,   true,   true ],
+        ]
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider('dataProviderBooleanLogicAnd')
+    void 'test boolean logic for "and"'(op1, op2, expected) {
+        // Expect:
+        assert (op1 && op2) == expected
+    }
+}
+```
+*Note:* The above example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
+
+Reuse dataprovider
+------------------
+
+```java
+import static org.junit.Assert.*;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import com.tngtech.java.junit.dataprovider.DataProvider;
+import com.tngtech.java.junit.dataprovider.DataProviderRunner;
+import com.tngtech.java.junit.dataprovider.UseDataProvider;
+
+@RunWith(DataProviderRunner.class)
+public class DataProviderTest {
 
     @Test
     @UseDataProvider(value = "dataProviderIsStringLengthGreaterTwo", location = StringDataProvider.class)
@@ -91,123 +207,15 @@ public class StringDataProvider {
 }
 ```
 
-### String syntax
 
-For example using [Java](https://www.java.com/) and its ```String``` syntax:
+### ```@BeforeClass``` support
 
-```java
-import static org.junit.Assert.*;
-
-import java.io.File;
-
-import org.junit.Test;
-import org.junit.runner.RunWith;
-
-import com.tngtech.java.junit.dataprovider.*;
-
-@RunWith(DataProviderRunner.class)
-public class DataProviderTest {
-
-    @DataProvider
-    public static String[] dataProviderFileExistence() {
-        // @formatter:off
-        return new String[] {
-                "src,             true",
-                "src/main,        true",
-                "src/main/java/,  true",
-                "src/test/java/,  true",
-                "test,            false",
-        };
-        // @formatter:on
-    }
-
-    @Test
-    @UseDataProvider("dataProviderFileExistence")
-    public void testFileExistence(File file, boolean expected) {
-        // Expect:
-        assertThat(file.exists()).isEqualTo(expected);
-    }
-}
-```
-
-### List syntax
-
-For example using [Groovy](http://groovy.codehaus.org/) (if you are not able
-to use [Spock](http://spock-framework.readthedocs.org)) and its native ```List``` support:
-
-```groovy
-import static org.assertj.core.api.Assertions.assertThat
-
-import org.junit.Test
-import org.junit.runner.RunWith
-
-import com.tngtech.java.junit.dataprovider.*
-
-@RunWith(DataProviderRunner)
-class DataProviderTest {
-
-    @DataProvider
-    static List<List<Object>> dataProviderBooleanLogicAnd() {
-        // @formatter:off
-        return [
-            [ false,  false,  false ],
-            [ true,   false,  false ],
-            [ false,  true,   false ],
-            [ true,   true,   true ],
-        ]
-        // @formatter:on
-    }
-
-    @Test
-    @UseDataProvider('dataProviderBooleanLogicAnd')
-    void 'test boolean logic for "and"'(op1, op2, expected) {
-        // Expect:
-        assert (op1 && op2) == expected
-    }
-}
-```
+*Note*: All static ```@BeforeClass``` setup methods are executed before any data provider such
+that all static fields can be prepared in these test setup methods and smoothly accessed within
+```@DataProvider``` methods.
 
 
-### Let ```@DataProvider``` directly providing test data
 
-Instead of using ```@UseDataProvider``` to point to a method providing test data, you can directly
-pass test data using ```@DataProvider``` annotation and its ```#value()``` method to provide an
-array of regex-separated ```String```s. Each regex-separated ```String``` is split and trimmed back by
-spaces (= "``` ```"), tabs (= "```\t```) and line-separator (= "```\n```" or "```\r```"). The
-resulting ```String``` is then parsed to its corresponding type in the test method signature. All primitive
-types (e.g. ```char```, ```boolean```, ```int```), primitive wrapper types (e.g. ```Long```, ```Double```), ```Enum```s,
-and ```String```s are supported.
-
-*Note:* The ```String``` "null" will always be passed as ```null```.
-
-```java
-    // @formatter:off
-    @Test
-    @DataProvider({
-            ",                 0",
-            "a,                1",
-            "abc,              3",
-            "veryLongString,  14",
-        })
-    // @formatter:off
-    public void testStringLength(String str, int expectedLength) {
-        // Expect:
-        assertThat(str.length()).isEqualTo(expectedLength);
-    }
-
-    @Test
-    @DataProvider({
-            "null",
-            "",
-        })
-    public void testIsEmptyString2(String str) {
-        // When:
-        boolean isEmpty = (str == null) ? true : str.isEmpty();
-
-        // Then:
-        assertThat(isEmpty).isTrue();
-    }
-```
 
 ### Customize test method name
 
@@ -263,7 +271,9 @@ The result in ```[...]/TEST-com.tngtech.test.java.junit.dataprovider.DataProvide
   <testcase name="testMultiply: 6 * 7 == 42"  classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.001"/>
 ```
 
-### Access ```FrameworkMethod``` within ```@DataProvider``` method
+
+Access ```FrameworkMethod``` within ```@DataProvider```
+-------------------------------------------------------
 
 ```java
     @Retention(RetentionPolicy.RUNTIME)
