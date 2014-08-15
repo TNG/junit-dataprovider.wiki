@@ -10,17 +10,20 @@ runner for [JUnit](https://github.com/junit-team/junit) having a simplified synt
 compared to all the existing [JUnit features](https://github.com/junit-team/junit/wiki).
 
 
+Contributing
+------------
+
+You are very welcome to contribute by providing a patch/pull request.
+
+
 More information
 -----------------
 
-* [Motivation and distinction](./Motivation,-Distinction-and-FAQs)
+For more information, see the following links or sidebar:
+
+* [Motivation, Distinction and FAQs](./Motivation,-Distinction-and-FAQs)
 * [Getting started](./Getting-started)
 * [All Features](./All-Features)
 * [Release Notes](./Release-Notes)
 * [Eclipse Template](#Eclipse-Template)
 
-
-Contributing
-------------
-
-You are very welcome to contribute by providing a patch/pull request.
