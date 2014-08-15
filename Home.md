@@ -26,7 +26,7 @@ Table of Contents
     * [Access ```FrameworkMethod``` within ```@DataProvider``` method](#todo)
     * [Utility methods](#todo)
     * [...](#todo)
-* [Release notes](./Release-notes)
+* [Release Notes](./Release-Notes)
 * [Templates](#todo)
 * [Contributing](#todo)
 
