@@ -16,7 +16,7 @@ Table of Contents
 -----------------
 
 * [Motivation and distinction](./Motivation,-Distinction-and-FAQs)
-* [Requirements](#todo)
+* [Getting started](#./Getting-started)
 * [Download](#todo)
 * [Features](#todo)
     * [Array syntax](#todo)
