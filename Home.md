@@ -7,8 +7,9 @@ What is it
 A [TestNG](http://testng.org/doc/index.html) like
 dataprovider (see [here](http://testng.org/doc/documentation-main.html#parameters-dataproviders))
 runner for [JUnit](https://github.com/junit-team/junit) having a simplified syntax
-compared to all the existing [JUnit features](https://github.com/junit-team/junit/wiki).
+compared to all the existing [JUnit features][]. For more information about why we have written this "plugin" and comparison to the various [JUnit features][], see [Motivation, Distinction and FAQs](./Motivation,-Distinction-and-FAQs).
 
+[JUnit features] : https://github.com/junit-team/junit/wiki
 
 Contributing
 ------------
