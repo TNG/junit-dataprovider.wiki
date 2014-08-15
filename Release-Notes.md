@@ -1,12 +1,13 @@
 All version binaries, sources and javadocs can be found via [Central Repository Search Engine](http://search.maven.org/) [here](http://search.maven.org/#search|gav|1|g%3A%22com.tngtech.java%22%20AND%20a%3A%22junit-dataprovider%22).
 
+
 ### [v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)
 
 * improved error messages ([#31](../issues/21))
 * added some helpful utility methods ([#21](../issues/21))
 * made test name customizable via ```@DataProvider#format()``` ([#30](../issues/30))
 * executing ```@BeforeClass``` before ```@DataProvider``` methods ([#22](../issues/22))
-* ...
+* split ```README.md``` and use wiki instead ([#32](../issues/32)) 
 
 
 ### [v1.8.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.8.0|jar) (11-Jul-2014)
