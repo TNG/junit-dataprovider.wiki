@@ -253,36 +253,36 @@ If you want to customize the test method names because they are too long or shou
 <th>Description</th>
 </tr>
 <tr>
-<td>```%c```</td>
+<td><code>%c</code></td>
 <td><i>DataProviderRunnerTest</i></td>
-<td>Simple name of test method class (= [Class#getSimpleName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getSimpleName%28%29))</td>
+<td>Simple name of test method class (= <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getSimpleName%28%29">Class#getSimpleName()</a>)</td>
 </tr>
 <tr>
-<td>```%cc```</td>
+<td><code>%cc</code></td>
 <td><i>com.tngtech.java .junit.dataprovider .DataProviderRunnerTest</i></td>
-<td>Canonical name of test method class (= [Class#getCanonicalName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getCanonicalName%28%29))</td>
+<td>Canonical name of test method class (= <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getCanonicalName%28%29">Class#getCanonicalName()</a>)</td>
 </tr>
 <tr>
-<td>```%m```</td>
+<td><code>%m</code></td>
 <td><i>testIsEmptyString</i></td>
-<td>Simple name of test method (= [Method#getName()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29))</td>
+<td>Simple name of test method (= <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29">Method#getName()</a>)</td>
 </tr>
 <tr>
-<td>```%cm```</td>
+<td><code>%cm</code></td>
 <td><i>com.tngtech.test .java.junit.dataprovider .DataProviderJavaAcceptanceTest
 .testIsEmptyString(java.lang.String) </i></td>
-<td>Complete signature of test method (= [Method#toString()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29))</td>
+<td>Complete signature of test method (= <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29">Method#toString()</a>)</td>
 </tr>
 <tr>
-<td>```%i```</td>
+<td><code>%i</code></td>
 <td><i>13</i></td>
-<td>Index of the dataprovider test of current test method (starting at ```0```}). Useful to generate unique
+<td>Index of the dataprovider test of current test method (starting at <code>0</code>). Useful to generate unique
  method descriptions.</td>
 </tr>
 <tr>
-<td>```%p[x]```</td>
+<td><code>%p[x]</code></td>
 <td><i>test, &lt;null&gt;, 4</i></td>
-<td>Subscripting all parameters by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number parameters from the beginning or negative (starting from ```-1``` and decrement) to number parameters from the end.
+<td>Subscripting all parameters by positive or negative index (e.g. <code>1</code>) and range (<code>0..-2</code>). All indices may either be positive (starting at <code>0</code> and increment) to number parameters from the beginning or negative (starting from <code>-1</code> and decrement) to number parameters from the end.
 </tr>
 </table>
 
