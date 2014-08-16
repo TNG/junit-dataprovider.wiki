@@ -246,45 +246,14 @@ Customize test method name
 
 If you want to customize the test method names because they are too long or should fit a special need for later parsing, you can do this easily by customizing ```@DataProvider```s ```format()```. The following placeholders are provided by default (also see [com.tngtech.java.junit.dataprovider.internal.placeholder](/TNG/junit-dataprovider/tree/master/src/main/java/com/tngtech/java/junit/dataprovider/internal/placeholder):
 
-<table>
-<tr>
-<th>Placeholder</th>
-<th>Example</th>
-<th>Description</th>
-</tr>
-<tr>
-<td>```%c```</td>
-<td><i>DataProviderRunnerTest</i></td>
-<td>Simple name of test method class (= [Class#getSimpleName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getSimpleName%28%29))</td>
-</tr>
-<tr>
-<td>```%cc```</td>
-<td><i>com.tngtech.java .junit.dataprovider .DataProviderRunnerTest</i></td>
-<td>Canonical name of test method class (= [Class#getCanonicalName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getCanonicalName%28%29))</td>
-</tr>
-<tr>
-<td>```%m```</td>
-<td><i>testIsEmptyString</i></td>
-<td>Simple name of test method (= [Method#getName()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29))</td>
-</tr>
-<tr>
-<td>```%cm```</td>
-<td><i>com.tngtech.test .java.junit.dataprovider .DataProviderJavaAcceptanceTest
-.testIsEmptyString(java.lang.String) </i></td>
-<td>Complete signature of test method (= [Method#toString()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29))</td>
-</tr>
-<tr>
-<td>```%i```</td>
-<td><i>13</i></td>
-<td>Index of the dataprovider test of current test method (starting at ```0```}). Useful to generate unique
- method descriptions.</td>
-</tr>
-<tr>
-<td>```%p[x]```</td>
-<td><i>test, &lt;null&gt;, 4</i></td>
-<td>Subscripting all parameters by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number parameters from the beginning or negative (starting from ```-1``` and decrement) to number parameters from the end.
-</tr>
-</table>
+| Placeholder | Example                                                        | Description                      |
+|:-----------:|:---------------------------------------------------------------|:---------------------------------| 
+| ```%c```    | _DataProviderRunnerTest_                                       | Simple name of test method class (= [Class#getSimpleName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getSimpleName%28%29)) |
+| ```%cc```   | _com.tngtech.java .junit.dataprovider .DataProviderRunnerTest_ | Canonical name of test method class (= [Class#getCanonicalName()](http://docs.oracle.com/javase/7/docs/api/java/lang/Class.html#getCanonicalName%28%29)) |
+| ```%m```    | _testIsEmptyString_                                            | Simple name of test method (= [Method#getName()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29)) |
+| ```%cm```   | _com.tngtech.test .java.junit.dataprovider .DataProviderJavaAcceptanceTest .testIsEmptyString(java.lang.String)_                                          | Complete signature of test method (= [Method#toString()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29)) |
+| ```%i```    | _13_                                                           | Index of the dataprovider test of current test method (starting at ```0```}). Useful to generate unique method descriptions. |
+| ```%p[x]``` | _test, <null>, 4                                               | Subscripting all parameters by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number parameters from the beginning or negative (starting from ```-1``` and decrement) to number parameters from the end. |
 
 But be aware of using this feature, as it may break the following other features:
 * Running all tests for one dataprovider (in various IDEs) and jumping to a test method by double-clicking it (in [Eclipse](http://eclipse.org/)) does only work if the custom ```@DataProvider#format()``` starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier, e.g. ```" "```, ```"["```, ```"("```, ```":"```, or ```"-"```.
