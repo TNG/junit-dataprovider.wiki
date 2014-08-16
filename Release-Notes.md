@@ -2,7 +2,7 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 ### v1.9.1
 
-* fixed exception if dollar character (```$```) is contained in ```@DataProvider``` parameters ([#34](../issues/34))
+* fixed exception if dollar (```$```) is contained in ```@DataProvider``` parameters ([#34](../issues/34))
 
 
 ### [v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)
