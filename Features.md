@@ -206,7 +206,7 @@ public class StringDataProvider {
 ```@BeforeClass``` support
 --------------------------
 
-*Note*: ```@BeforeClass``` and ```@ClassRule``` are not executed before the static ```@DataProvider``` method currently (see [#22](/../../issues/22)) because (validation and) filtering of test methods is done within super constructor of ```DataProviderRunner``` :-(
+```@BeforeClass``` and ```@ClassRule``` are **not** executed before the static ```@DataProvider``` method currently (see [#22](/../../issues/22)) because (validation and) filtering of test methods is done within super constructor of ```DataProviderRunner``` :-(
 
 *Only in:* [v1.9.0](./Release-Notes#v190-15-aug-2014) with support of ```@BeforeClass``` **but** breaks ```@ClassRule``` due to support of [JUnit][] >= ```4.8.2``` and ```@ClassRule``` was introduced in [JUnit][] ```4.9```.
 
