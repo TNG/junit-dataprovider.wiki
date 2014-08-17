@@ -3,7 +3,7 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 ### [v1.9.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.1|jar) (17-Aug-2014)
 
 * fixed exception if dollar (```$```) is contained in ```@DataProvider``` parameters ([#34](../issues/34))
-* fixed bug that ```ClassRules``` does not work anymore for JUnit > 4.8.2 ([#35](../issues/35)) (by reverting ([#22](../issues/22)))
+* fixed bug that ```ClassRules``` does not work anymore for [JUnit][] > 4.8.2 ([#35](../issues/35)) (by reverting ([#22](../issues/22)))
 
 
 ### ~~[v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)~~
@@ -42,10 +42,12 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 * fixed ```IllegalArgumentException``` if using maven with category filter ([#16](../issues/16))
 
 
-### [v1.5.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.5.1|jar) (07-Mar-2014)
+### ~~[v1.5.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.5.1|jar) (07-Mar-2014)~~
 
-* adjusted depedencies of uploaded 'pom.xml' (especially for JUnit => 'provided') ([#15](../issues/15))
-* fixed that ```DataProviderRunner``` is incompatible with ```Categories``` ([#14](../issues/14))
+**!!!** Do not use this version as of ([#16](../issues/16)), sorry for the inconvenience **!!!**
+
+* adjusted depedencies of uploaded 'pom.xml' (especially for [JUnit][] => 'provided') ([#15](../issues/15))
+* added compatibility of ```DataProviderRunner``` with [JUnit][] ```Categories``` ([#14](../issues/14))
 * added LICENSE.TXT with Apache License 2.0 ([#13](../issues/13))
 * fixed MANIFEST.MF
 * better error message for not parsable filter
@@ -61,7 +63,9 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 * fixed ```ClassCastException``` in ```formatParameter``` if array is of primitive type
 
 
-### [v1.4.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.4.0|jar) (01-May-2013)
+### ~~[v1.4.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.4.0|jar) (01-May-2013)~~
+
+**!!!** Do not use this version as of fixed bugfix in [v1.4.1](#v141-02-may-2013), sorry for the inconvenience **!!!**
 
 * fixed issue with ability to run single junit-dataprovider row/method ([#11](../issues/11))
 *  fixed appearence of "unrooted test" in JUnit Eclipse plugin ([#7](../issues/7))
@@ -90,3 +94,5 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 ### [v1.0.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.0.0|jar) (22-Feb-2013)
 
 * initial release
+
+[JUnit]: http://junit.org/
