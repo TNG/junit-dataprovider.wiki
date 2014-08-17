@@ -1,14 +1,14 @@
 All version binaries, sources and javadocs can be found via [Central Repository Search Engine](http://search.maven.org/) [here](http://search.maven.org/#search|gav|1|g%3A%22com.tngtech.java%22%20AND%20a%3A%22junit-dataprovider%22).
 
-### v1.9.1
+### [v1.9.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.1|jar) (17-Aug-2014)
 
 * fixed exception if dollar (```$```) is contained in ```@DataProvider``` parameters ([#34](../issues/34))
-* fixed bug that ```ClassRules``` does not work anymore for JUnit > 4.8.2 ([#35](../issues/35))
+* fixed bug that ```ClassRules``` does not work anymore for JUnit > 4.8.2 ([#35](../issues/35)) (by reverting ([#22](../issues/22)))
 
 
-### [v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)
+### ~~[v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)~~
 
-**!!!** Do not use this version as of ([#34](../issues/34)) and ([#35](../issues/35)) **!!!**
+**!!!** Do not use this version as of ([#34](../issues/34)) and ([#35](../issues/35)), sorry for the inconvenience **!!!**
 
 * improved error messages ([#31](../issues/21))
 * added some helpful utility methods ([#21](../issues/21))
