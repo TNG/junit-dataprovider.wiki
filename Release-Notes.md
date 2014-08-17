@@ -8,6 +8,8 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 ### [v1.9.0](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.0|jar) (15-Aug-2014)
 
+*Attention:* Do not use this version as of ([#34](../issues/34)) and ([#35](../issues/35))
+
 * improved error messages ([#31](../issues/21))
 * added some helpful utility methods ([#21](../issues/21))
 * made test name customizable via ```@DataProvider#format()``` ([#30](../issues/30))
