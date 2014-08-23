@@ -1,5 +1,11 @@
 All version binaries, sources and javadocs can be found via [Central Repository Search Engine](http://search.maven.org/) [here](http://search.maven.org/#search|gav|1|g%3A%22com.tngtech.java%22%20AND%20a%3A%22junit-dataprovider%22).
 
+### next version (not released yet)
+
+* added Travis builds for all supported junit-versions ([#37](../issues/37))
+* ...
+
+
 ### [v1.9.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.1|jar) (17-Aug-2014)
 
 * fixed exception if dollar (```$```) is contained in ```@DataProvider``` parameters ([#34](../issues/34))
