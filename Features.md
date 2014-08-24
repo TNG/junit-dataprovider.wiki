@@ -206,10 +206,41 @@ public class StringDataProvider {
 ```@BeforeClass``` support
 --------------------------
 
-```@BeforeClass``` and ```@ClassRule``` are **not** executed before the static ```@DataProvider``` method currently (see [#22](/../../issues/22)) because (validation and) filtering of test methods is done within super constructor of ```DataProviderRunner``` :-(
+*Since:* next release / not released yet
 
-*Only in:* [v1.9.0](./Release-Notes#v190-15-aug-2014) with support of ```@BeforeClass``` **but** breaks ```@ClassRule``` due to support of [JUnit][] >= ```4.8.2``` and ```@ClassRule``` was introduced in [JUnit][] ```4.9```.
+All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:
+```java
+    private static String emptyString = null;
+    private static String notEmptyString = null;
 
+    @BeforeClass
+    public static void setup() {
+        emptyString = "";
+        notEmptyString = "notEmpty";
+    }
+
+    @DataProvider
+    public static Object[][] dataProviderNotNullStringsSetInBeforeClass() {
+        // @formatter:off
+        return new Object[][] {
+                { emptyString },
+                { notEmptyString },
+        };
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider("dataProviderNotNullStringsSetInBeforeClass")
+    public void testNotNullStringsSetInBeforeClass(String str) {
+        // Given:
+
+        // Expected:
+        assertThat(str != null).isTrue();
+    }
+```
+
+*Note:*
+```@ClassRule``` are **not** executed before the static ```@DataProvider``` method currently because I see no possibility doing this. The problem is that [JUnit][] rules are undividable "befores" and "afters" which internally surround a ```Statement``` executing all created tests (besides some other things). To create all tests, though, the dataprovider methods must be executed already ... :-(
 
 
 Customize test method name
