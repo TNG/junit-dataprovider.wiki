@@ -414,3 +414,5 @@ To be able to use the full power of these utility methods, add ```com.tngtech.ja
     }
 ```
 Inspired by [@michaeladler](/michaeladler).
+
+[JUnit]: http://junit.org/
