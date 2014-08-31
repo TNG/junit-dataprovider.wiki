@@ -1,5 +1,4 @@
-junit-dataprovider
-==================
+Welcome to the junit-dataprovider wiki! 
 
 What is it
 ----------
