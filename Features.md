@@ -171,7 +171,8 @@ This feature is especially helpful if you will reuse a ```@DataProvider``` for m
 public class DataProviderFromOtherLocationTest {
 
     @Test
-    @UseDataProvider(value = "dataProviderIsStringLengthGreaterTwo", location = StringDataProvider.class)
+    @UseDataProvider(value = "dataProviderIsStringLengthGreaterTwo",
+                     location = StringDataProvider.class)
     public void testIsStringLengthGreaterThanTwo(String str, boolean expected) {
         // When:
         boolean isGreaterThanTwo = (str == null) ? false : str.length() > 2;
