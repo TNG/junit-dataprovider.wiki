@@ -4,6 +4,7 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 * added Travis builds for all supported junit-versions ([#37](../issues/37))
 * ```@BeforeClass``` setup methods are executed before ```@DataProvider``` methods ([#22](../issues/22))
+* allow widening conversions of primitive types automatically  ([#39](../issues/39))
 * ...
 
 
