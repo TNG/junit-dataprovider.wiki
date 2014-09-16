@@ -2,10 +2,14 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 ### next version (not released yet)
 
+* ...
+
+
+### [v1.9.2](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.2|jar) (16-Sep-2014)
+
 * added Travis builds for all supported junit-versions ([#37](../issues/37))
 * ```@BeforeClass``` setup methods are executed before ```@DataProvider``` methods ([#22](../issues/22))
 * allow widening conversions of primitive types automatically  ([#39](../issues/39))
-* ...
 
 
 ### [v1.9.1](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.1|jar) (17-Aug-2014)
