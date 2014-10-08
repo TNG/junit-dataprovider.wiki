@@ -121,8 +121,9 @@ This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitPa
 ### List syntax
 
 *Since:* [v1.6.0](./Release-Notes#v160-26-apr-2014)
+For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machine) which have native ```List``` support, you can use junit-dataprovider's ```List``` syntax.
 
-For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machine) which have native ```List``` support, you can use junit-dataprovider's ```List``` syntax:
+*Note:* The below example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
 
 ```groovy
 import static org.assertj.core.api.Assertions.assertThat
@@ -155,9 +156,6 @@ class DataProviderTest {
     }
 }
 ```
-
-*Note:* The above example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
-
 
 Change ```@DataProvider``` location
 -----------------------------------
