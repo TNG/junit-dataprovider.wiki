@@ -207,7 +207,7 @@ public class StringDataProvider {
 ```@BeforeClass``` support
 --------------------------
 
-*Since:* next release / not released yet
+*Since:* [v1.9.2](./Release-Notes#v192-16-sep-2014)
 
 All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:
 ```java
