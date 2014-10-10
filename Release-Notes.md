@@ -2,6 +2,8 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 ### next version (not released yet)
 
+* fixed filtering for newlines in test method description ([#41](../issues/41))
+* avoid newlines in test method description by replacing them with their ```String``` counterparts ([#42](../issues/42))
 * ...
 
 
