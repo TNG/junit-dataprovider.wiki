@@ -2,10 +2,12 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 ### next version (not released yet)
 
-* fixed filtering for newlines in test method description ([#41](../issues/41))
-* avoid newlines in test method description by replacing them with their ```String``` counterparts ([#42](../issues/42))
 * ...
 
+### v1.9.3
+
+* fixed filtering for newlines in test method description ([#41](../issues/41))
+* avoid newlines in test method description by replacing them with their ```String``` counterparts ([#42](../issues/42))
 
 ### [v1.9.2](http://search.maven.org/#artifactdetails|com.tngtech.java|junit-dataprovider|1.9.2|jar) (16-Sep-2014)
 
