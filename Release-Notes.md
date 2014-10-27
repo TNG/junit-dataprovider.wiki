@@ -4,7 +4,7 @@ All version binaries, sources and javadocs can be found via [Central Repository 
 
 * ...
 
-### v1.9.3
+### v1.9.3 (27-Oct-2014)
 
 * fixed filtering for newlines in test method description ([#41](../issues/41))
 * avoid newlines in test method description by replacing them with their ```String``` counterparts ([#42](../issues/42))
