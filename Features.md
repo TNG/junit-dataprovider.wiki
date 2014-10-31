@@ -1,6 +1,6 @@
 Below you can find code examples for all supported features. You can find most of the code examples below and a lot further in 
 * [DataProviderJavaAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java) and [StringDataProvider.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/StringDataProvider.java), as well as
-* [DataProviderGroovyAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/groovy/com/tngtech/test/java/junit/dataprovider/DataProviderGroovyAcceptanceTest.java).
+* [DataProviderGroovyAcceptanceTest.groovy](/TNG/junit-dataprovider/blob/master/src/test/groovy/com/tngtech/test/java/junit/dataprovider/DataProviderGroovyAcceptanceTest.groovy).
 
 
 Array syntax
