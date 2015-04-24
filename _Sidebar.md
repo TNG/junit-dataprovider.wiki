@@ -17,5 +17,6 @@
     * [Customize test method name](/TNG/junit-dataprovider/wiki/Features#customize-test-method-name)
     * [Access ```FrameworkMethod``` in ```@DP```](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-in-dataprovider)
     * [Utility methods](/TNG/junit-dataprovider/wiki/Features#utility-methods)
+* [Tips and Tricks](/TNG/junit-dataprovider/Tips-and-Tricks)
 * [Release Notes](/TNG/junit-dataprovider/releases)
 * [Eclipse Template](/TNG/junit-dataprovider/wiki/Eclipse-Template)
