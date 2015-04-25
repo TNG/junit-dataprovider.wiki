@@ -24,6 +24,7 @@ For more information, see the following links or sidebar:
 * [Motivation, Distinction and FAQs](./Motivation,-Distinction-and-FAQs)
 * [Getting started](./Getting-started)
 * [Features](./Features)
+* [Tips and Tricks](./Tips-and-Tricks)
 * [Release Notes](../releases)
 * [Eclipse Template](#Eclipse-Template)
 
