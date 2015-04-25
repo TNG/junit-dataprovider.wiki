@@ -1,20 +1,19 @@
-DataProvider for Spring MVC Integration Testing
----------------
+DataProvider for Spring Integration Testing
+-------------------------------------------
 
-To use the Dataprovider for Spring MVC integration testing, i.e. test classes,
-which use the SpringJUnit4ClassRunner, you need to create a new runner class similar to
+To use the junit-dataprovider together with Spring integration testing, i.e. tests
+which have to run with the SpringJUnit4ClassRunner, you need to create a new JUnit runner similar to
 
 ```java
-
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 
 public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
-
+    /* ... */
 }
-
 ```
+
 The body of this class is identical with
-[DataProvider.java](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProvider.java), but needs a small hack to work. Without any modification a NullPointerException is thrown in 
+[DataProviderRunner.java](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) but needs a small hack to work. Without any modification a ```NullPointerException``` is thrown in 
 ```java
   void invokeBeforeClass() {
     Statement statement = new Statement() {
@@ -31,7 +30,8 @@ The body of this class is identical with
     }
   }
 ```
-The simplest solution ist to comment out ```statement.evaluate();```, which obviously breaks the ```@BeforeClass``` annotation. Alternatively, replacing the function above by the following two functions also fixes the issue without breaking ```@BeforeClass```.
+
+The simplest solution is to comment out ```statement.evaluate();```, which obviously breaks the ```@BeforeClass``` annotation. Alternatively, replacing the function above by the following two functions also fixes the issue without breaking ```@BeforeClass```.
 ```java
   void invokeBeforeClass() {
     Statement statement = new Statement() {
@@ -62,5 +62,8 @@ The simplest solution ist to comment out ```statement.evaluate();```, which obvi
     }
   }
 ```
-This workaround results in ```org.springframework.test.context.support.AbstractTestExecutionListener.beforeTestClass(TestContext)``` to never be called. As the default implementation of this method does not
-contain any operations, this should be acceptable in most cases.
+
+This workaround results in ```org.springframework.test.context.support.AbstractTestExecutionListener.beforeTestClass(TestContext)``` to never be called. As the default implementation of this method does not contain any operations, 
+this should be acceptable in most cases.
+
+[JUnit]: http://junit.org/
