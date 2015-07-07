@@ -6,7 +6,7 @@ Below you can find code examples for all supported features. You can find most o
 Array syntax
 ------------
 
-*Since:* [v1.0.0](./Release-Notes#v100-22-feb-2013)
+*Since:* [v1.0.0](./../../releases/tag/v1.0.0)
 
 This was the first use case for [Java](https://www.java.com/) and its native array syntax support:
 
@@ -50,7 +50,7 @@ public class DataProviderArraySyntaxTest {
 String syntax
 -------------
 
-*Since:* [v1.7.0](./Release-Notes#v170-20-jun-2014) and further customizable since [v1.8.0](./Release-Notes#v180-11-jul-2014)
+*Since:* [v1.7.0](./../../releases/tag/v1.7.0) and further customizable since [v1.8.0](./../../releases/tag/v1.8.0)
 
 If you don't want to maintain two methods for the dataprovider and the test method, you can use the ```String``` syntax. Here, instead of using ```@UseDataProvider``` to point to a method providing test data, you directly
 pass test data using ```@DataProvider``` annotation and its ```#value()``` method to provide an array of regex-separated ```String```s (via ```#splitBy()```; default ```","```). After splitting, each ```String``` value can be trimmed back by spaces (= "``` ```"), tabs (= "```\t```) and line-separator (= "```\n```" or "```\r```") (via ```#trimValues()```; default ```true```). The
@@ -120,7 +120,7 @@ This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitPa
 
 ### List syntax
 
-*Since:* [v1.6.0](./Release-Notes#v160-26-apr-2014)
+*Since:* [v1.6.0](./../../releases/tag/v1.6.0)
 For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machine) which have native ```List``` support, you can use junit-dataprovider's ```List``` syntax.
 
 *Note:* The below example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
@@ -160,7 +160,7 @@ class DataProviderTest {
 Change ```@DataProvider``` location
 -----------------------------------
 
-*Since:* [v1.5.0](./Release-Notes#v150-03-may-2013)
+*Since:* [v1.5.0](./../../releases/tag/v1.5.0)
 
 This feature is especially helpful if you will reuse a ```@DataProvider``` for multiple tests of different classes.
 
@@ -201,11 +201,52 @@ public class StringDataProvider {
 }
 ```
 
+Varargs support
+---------------
+
+*Since:* [v1.10.0](./../../releases/tag/v1.10.4)
+
+```
+    @DataProvider
+    public static Object[][] dataProviderVarargs3() {
+        // @formatter:off
+        return $$(
+                $('a'),
+                $('b', 0),
+                $('c', 1, 2, 3)
+            );
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider("dataProviderVarargs3")
+    public void testVarargs3(char c, int... is) {
+        assertNotNull(c);
+        for (int i : is) {
+            assertNotNull(i);
+        }
+    }
+
+    @Test
+    // @formatter:off
+    @DataProvider({
+            "",
+            "a",
+            "x, y, z",
+        })
+    // @formatter:on
+    public void testVarargs2(String... strings) {
+        for (String s : strings) {
+            assertNotNull(s);
+        }
+    }
+```
+
 
 ```@BeforeClass``` support
 --------------------------
 
-*Since:* [v1.9.2](./Release-Notes#v192-16-sep-2014)
+*Since:* [v1.9.2](./../../releases/tag/v1.9.2)
 
 All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:
 ```java
@@ -245,7 +286,7 @@ All static ```@BeforeClass``` setup methods are executed before any ```@DataProv
 Customize test method name
 --------------------------
 
-*Since:* [v1.9.0](./Release-Notes#v190-15-aug-2014)
+*Since:* [v1.9.0](./../../releases/tag/v1.9.0)
 
 If you want to customize the test method names because they are too long or should fit a special need for later parsing, you can do this easily by customizing ```@DataProvider```s ```format()```. The following placeholders are provided by default (also see [com.tngtech.java.junit.dataprovider.internal.placeholder](/TNG/junit-dataprovider/tree/master/src/main/java/com/tngtech/java/junit/dataprovider/internal/placeholder):
 
@@ -373,7 +414,7 @@ For the full example, see [CustomPlaceholderAcceptanceTest.java](/TNG/junit-data
 Access ```FrameworkMethod``` in ```@DataProvider```
 ---------------------------------------------------
 
-*Since:* [v1.8.0](/TNG/junit-dataprovider/wiki/Release-Notes#v180-11-jul-2014)
+*Since:* [v1.8.0](./../../releases/tag/v1.8.0)
 
 ```java
     @Retention(RetentionPolicy.RUNTIME)
@@ -411,7 +452,7 @@ Thanks to [@barancev](/barancev) for the pull request ([#28](/TNG/junit-dataprov
 Utility methods
 ---------------
 
-*Since:* [v1.9.0](./Release-Notes#v190-15-aug-2014)
+*Since:* [v1.9.0](./../../releases/tag/v1.9.0)
 
 To be able to use the full power of these utility methods, add ```com.tngtech.java.junit.dataprovider.DataProviders.*``` as [Eclipse][] type favorite (via ```Preferences -> Java -> Editor -> Content Assist -> Favorites``` and ```New Type...```.
 
