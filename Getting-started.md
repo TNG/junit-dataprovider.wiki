@@ -17,7 +17,7 @@ Following this link you can choose a version. For more information about a certa
 [release notes](#release-notes). Now either download it manually or see
 the **Dependency Information** section how to integrate it with your dependency management tool or use one of the following excerpts for the most populare [Java](https://www.java.net/) build tools:
 
-*Note:* The following example excerpts use [JUnit][] in version ```4.11``` and [junit-dataprovider][] in version ```1.9.2```. Please change this according to your preferences: 
+*Note:* The following example excerpts use [JUnit][] in version ```4.12``` and [junit-dataprovider][] in version ```1.9.4```. Please change this according to your preferences: 
 
 ### Gradle
 
@@ -30,8 +30,8 @@ repositories {
 
 dependencies {
     // ...
-    testCompile group: 'junit', name: 'junit', version: '4.11'
-    testCompile group: 'com.tngtech.java', name: 'junit-dataprovider', version: '1.9.2'
+    testCompile group: 'junit', name: 'junit', version: '4.12'
+    testCompile group: 'com.tngtech.java', name: 'junit-dataprovider', version: '1.9.4'
     // ...
 }
 ```
@@ -46,13 +46,13 @@ dependencies {
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.11</version>
+            <version>4.12</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>com.tngtech.java</groupId>
             <artifactId>junit-dataprovider</artifactId>
-            <version>1.9.2</version>
+            <version>1.9.4</version>
             <scope>test</scope>
         </dependency>
         <!-- ... -->
@@ -66,8 +66,8 @@ dependencies {
 ```xml
     <dependencies>
         <!-- ... -->
-        <dependency org="junit" name="junit" rev="4.11" />
-        <dependency org="com.tngtech.java" name="junit-dataprovider" rev="1.9.2" />
+        <dependency org="junit" name="junit" rev="4.12" />
+        <dependency org="com.tngtech.java" name="junit-dataprovider" rev="1.9.4" />
         <!-- ... -->
     </dependencies>
 ```
