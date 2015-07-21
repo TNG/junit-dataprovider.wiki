@@ -52,7 +52,7 @@ dependencies {
         <dependency>
             <groupId>com.tngtech.java</groupId>
             <artifactId>junit-dataprovider</artifactId>
-            <version>1.9.4</version>
+            <version>1.10.0</version>
             <scope>test</scope>
         </dependency>
         <!-- ... -->
