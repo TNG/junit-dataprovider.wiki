@@ -17,7 +17,7 @@ Following this link you can choose a version. For more information about a certa
 [release notes](#release-notes). Now either download it manually or see
 the **Dependency Information** section how to integrate it with your dependency management tool or use one of the following excerpts for the most populare [Java](https://www.java.net/) build tools:
 
-*Note:* The following example excerpts use [JUnit][] in version ```4.12``` and [junit-dataprovider][] in version ```1.9.4```. Please change this according to your preferences: 
+*Note:* The following example excerpts use [JUnit][] in version ```4.12``` and [junit-dataprovider][] in version ```1.10.0```. Please change this according to your preferences: 
 
 ### Gradle
 
@@ -31,7 +31,7 @@ repositories {
 dependencies {
     // ...
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    testCompile group: 'com.tngtech.java', name: 'junit-dataprovider', version: '1.9.4'
+    testCompile group: 'com.tngtech.java', name: 'junit-dataprovider', version: '1.10.0'
     // ...
 }
 ```
@@ -67,7 +67,7 @@ dependencies {
     <dependencies>
         <!-- ... -->
         <dependency org="junit" name="junit" rev="4.12" />
-        <dependency org="com.tngtech.java" name="junit-dataprovider" rev="1.9.4" />
+        <dependency org="com.tngtech.java" name="junit-dataprovider" rev="1.10.0" />
         <!-- ... -->
     </dependencies>
 ```
@@ -114,7 +114,7 @@ public class DataProviderTest {
     }
 }
 ```
-For more features and customization possiblities, see [Features](Features).
+For more features and customization possibilities, see [Features](Features).
 
 [junit-dataprovider]: ..
 [JVM]: http://de.wikipedia.org/wiki/Java_Virtual_Machine
