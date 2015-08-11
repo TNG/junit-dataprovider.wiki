@@ -486,4 +486,11 @@ To be able to use the full power of these utility methods, add ```com.tngtech.ja
 ```
 Inspired by [@michaeladler](/michaeladler).
 
+
+OSGi compatible ```MANIFEST.MF```
+---------------------------------
+
+*Since:* [v1.10.1](./../releases/tag/v1.10.1)
+
+
 [JUnit]: http://junit.org/
