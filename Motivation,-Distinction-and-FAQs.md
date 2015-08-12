@@ -2,7 +2,7 @@
 
 > Test cases for [JUnit Theories][] are built from all data points whose type matches
 > the method's argument – or even the cross product of all matching data points,
-> if the method takes several arguments. The junit-dataprovider, however, adresses
+> if the method takes several arguments. The junit-dataprovider, however, addresses
 > another use case: Its test cases may consist of multiple parameters that belong together,
 > which may contain test input values and/or expected values to assert the result.
 > Furthermore, a test method using [JUnit Theories][] fails or succeeds entirely (for alle
@@ -27,7 +27,7 @@
 > The tests of a single unit (i.e. class) have to be divided into different classes,
 > which need to be maintained (renamed, moved etc.) separately.
 > Furthermore, [Parameterized][] tests (even if there are more than a single test method within
-> one test class) can only be executed altoghter for a test class. A junit dataprovider test, though,
+> one test class) can only be executed altogether for a test class. A junit dataprovider test, though,
 > can be executed independent on test method level (even if the same data provider is reused for
 > more than one test method).
 
