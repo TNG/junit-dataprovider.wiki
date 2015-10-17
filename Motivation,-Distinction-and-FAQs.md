@@ -5,7 +5,7 @@
 > if the method takes several arguments. The junit-dataprovider, however, addresses
 > another use case: Its test cases may consist of multiple parameters that belong together,
 > which may contain test input values and/or expected values to assert the result.
-> Furthermore, a test method using [JUnit Theories][] fails or succeeds entirely (for alle
+> Furthermore, a test method using [JUnit Theories][] fails or succeeds entirely (for all
 > data points), on the contrary the junit-dataprovider considers each row of the data provider
 > as standalone test case.
 
