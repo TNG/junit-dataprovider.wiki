@@ -46,6 +46,8 @@ public class DataProviderArraySyntaxTest {
 }
 ```
 
+Please note that if you only have a single parameter test method, since [v1.10.3](./../releases/tag/v1.10.3) you can also use ```Object[]``` instead.
+  
 
 String syntax
 -------------
@@ -156,6 +158,9 @@ class DataProviderTest {
     }
 }
 ```
+
+Please note that if you only have a single parameter test method, since [v1.10.3](./../releases/tag/v1.10.3) you can also use ```List<Object>``` instead.
+
 
 Change ```@DataProvider``` location
 -----------------------------------
