@@ -18,6 +18,8 @@
     * [Customize test method name](/TNG/junit-dataprovider/wiki/Features#customize-test-method-name)
     * [Access ```FrameworkMethod``` in ```@DP```](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-in-dataprovider)
     * [Utility methods](/TNG/junit-dataprovider/wiki/Features#utility-methods)
+    * [Convention over configuration](/TNG/junit-dataprovider/wiki/Features#convention-over-configuration)
+    * [OSGi compatible ```MANIFEST.MF```](/TNG/junit-dataprovider/wiki/Features#osgi-compatible-manifestmf)
 * [Tips and Tricks](/TNG/junit-dataprovider/wiki/Tips-and-Tricks)
 * [Release Notes](/TNG/junit-dataprovider/releases)
 * [Eclipse Template](/TNG/junit-dataprovider/wiki/Eclipse-Template)
