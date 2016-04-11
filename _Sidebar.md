@@ -14,7 +14,7 @@
     * [List syntax](/TNG/junit-dataprovider/wiki/Features#list-syntax)
     * [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location)
     * [Varargs support](/TNG/junit-dataprovider/wiki/Features#varargs-support)
-    * [```@BeforeClass``` support](/TNG/junit-dataprovider/wiki/Features#beforeclass-support)
+    * ~~[```@BeforeClass``` support](/TNG/junit-dataprovider/wiki/Features#beforeclass-support)~~
     * [Customize test method name](/TNG/junit-dataprovider/wiki/Features#customize-test-method-name)
     * [Access ```FrameworkMethod``` in ```@DP```](/TNG/junit-dataprovider/wiki/Features#access-frameworkmethod-in-dataprovider)
     * [Utility methods](/TNG/junit-dataprovider/wiki/Features#utility-methods)
