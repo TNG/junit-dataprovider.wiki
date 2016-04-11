@@ -499,36 +499,17 @@ Convention over configuration
 
 *Since:* [v1.10.4](./../releases/tag/v1.10.4)
 
-```@UseDataProvider``` does no longer require a ```value()```. Moreover The optional name of the dataprovider method to use test data from. It is tried to be found like following:
-     * <ul>
-     * <li>Explicitly configured name of @{@link DataProvider} to be used (no fallback if dataprovider could not be
-     * found)</li>
-     * <li>@{@link DataProvider} annotated method which name equals the test method name</li>
-     * <li>@{@link DataProvider} annotated method whereby prefix is replaced one out of the following table:
-     * <table border="1" summary="Prefix replacement overview.">
-     * <tr>
-     * <th>prefix</th>
-     * <th>replacement</th>
-     * </tr>
-     * <tr>
-     * <td>test</td>
-     * <td>dataProvider</td>
-     * </tr>
-     * <tr>
-     * <td>test</td>
-     * <td>data</td>
-     * </tr>
-     * </table>
-     * </li>
-     * <li>@{@link DataProvider} annotated method whereby additional prefix "dataProvider" or "data" is given. Also the
-     * first letter of the original test method name is uppercased, e.g. {@code shouldReturnTwoForOnePlusOne} could
-     * correspond to {@code dataProviderShouldReturnTwoForOnePlusOne}.</li>
-     * </ul>
-     * <b>Note</b>: As long as {@link #value()} contains the default value (= {@link #DEFAULT_VALUE}), it is tried to
-     * guess the name of the dataprovider in the above described order.
+If ```@UseDataProvider``` does not provide an explicitly given ```value()``` the dataprovider method name is tried to be determined automatically by the following conventions in order:
 
+* ```@DataProvider``` annotated method which name equals the test method name</li>
+* ```@DataProvider``` annotated method whereby prefix is replaced one out of the following table:
 
+| Prefix | Replacement  |
+|:------:|:-------------| 
+|  test  | dataProvider |
+|  test  | data         |
 
+* ```@DataProvider``` annotated method whereby additional prefix ```dataProvider``` or ```data``` is given. Also the first letter of the original test method name is uppercased, e.g. ```shouldReturnTwoForOnePlusOne``` could correspond to ```dataProviderShouldReturnTwoForOnePlusOne```.
 
 
 OSGi compatible ```MANIFEST.MF```
