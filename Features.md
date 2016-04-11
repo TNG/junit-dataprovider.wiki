@@ -248,12 +248,15 @@ Varargs support
 ```
 
 
-```@BeforeClass``` support
+~~```@BeforeClass``` support~~
 --------------------------
 
 *Since:* [v1.9.2](./../releases/tag/v1.9.2)
+*Until:* [v1.10.3](./../releases/tag/v1.10.3)
 
-All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:
+***Attention***: There is a breaking change in [v1.10.4](./../releases/tag/v1.10.4) removing the ```@BeforeClass``` support again, as there were various complains, see #49 and #64.
+
+~~All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:~~
 ```java
     private static String emptyString = null;
     private static String notEmptyString = null;
@@ -284,8 +287,8 @@ All static ```@BeforeClass``` setup methods are executed before any ```@DataProv
     }
 ```
 
-*Note:*
-```@ClassRule``` are **not** executed before the static ```@DataProvider``` method currently because I see no possibility doing this. The problem is that [JUnit][] rules are undividable "befores" and "afters" which internally surround a ```Statement``` executing all created tests (besides some other things). To create all tests, though, the dataprovider methods must be executed already ... :-(
+~~*Note:*
+```@ClassRule``` are **not** executed before the static ```@DataProvider``` method currently because I see no possibility doing this. The problem is that [JUnit][] rules are undividable "befores" and "afters" which internally surround a ```Statement``` executing all created tests (besides some other things). To create all tests, though, the dataprovider methods must be executed already ... :-(~~
 
 
 Customize test method name
