@@ -74,7 +74,7 @@ The ```String``` ```"null"``` will be passed as ```null``` object or ```"null"``
         "abc            |  3",
         "veryLongString | 14",
     }, splitBy = "\\|", trimValues = true)
-    // @formatter:off
+    // @formatter:on
     public void testStringLength2(String str, int expectedLength) {
         // Expect:
         assertThat(str.length()).isEqualTo(expectedLength);
