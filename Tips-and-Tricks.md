@@ -25,14 +25,14 @@ public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
 }
 ```
 
-### Since [v1.10.4](https://github.com/TNG/junit-dataprovider/releases/tag/v1.10.4)
+### Since [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
-This is all what is required, see example 
+This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/master/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
 
-### Before [v1.10.4](https://github.com/TNG/junit-dataprovider/releases/tag/v1.10.4)
+### Before [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
 The body of this class is identical with
-[DataProviderRunner.java](/TNG/junit-dataprovider/blob/v1.10.3/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) but needs a small hack to work for version [v1.10.3](https://github.com/TNG/junit-dataprovider/releases/tag/v1.10.3) and smaller. Without any modification a ```NullPointerException``` is thrown in 
+[DataProviderRunner.java](/TNG/junit-dataprovider/blob/v1.10.3/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) but needs a small hack to work for version [v1.10.3](/TNG/junit-dataprovider/releases/tag/v1.10.3) and smaller. Without any modification a ```NullPointerException``` is thrown in 
 
 ```java
   void invokeBeforeClass() {
