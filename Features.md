@@ -127,6 +127,12 @@ For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machi
 
 *Note:* The below example is [Groovy](http://groovy.codehaus.org/). This only makes sense if you are not able to use the very powerful [Spock framework](http://spock-framework.readthedocs.org), e.g. see ([#12](../issues/12)).
 
+*Since:* [v1.10.3](./../releases/tag/v1.10.3)
+You can also use ```List<Object>``` if you only have a single parameter test method.
+
+*Since:* [v1.12.0](./../releases/tag/v1.12.0)
+You can use any subclass of ```Iterable``` instead of only ```List``` for the inner and outer type. Also ```Object``` is no longer necessary as element type. You can use anything, e.g. bounded and wildcard type parameters.
+
 ```groovy
 import static org.assertj.core.api.Assertions.assertThat
 
@@ -159,7 +165,16 @@ class DataProviderTest {
 }
 ```
 
-Please note that if you only have a single parameter test method, since [v1.10.3](./../releases/tag/v1.10.3) you can also use ```List<Object>``` instead.
+
+Custom dataprovider method resolvers
+------------------------------------
+
+*Since:* [v1.12.0](./../releases/tag/v1.12.0)
+The ability to provide custom resolvers to find proper dataprovider methods is added. The current logic was moved to ```DefaultDataProviderMethodResolver``` which is the used default implementation. This means the code is fully compatible with any version. See sections [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location) and [Convention over configuration](/TNG/junit-dataprovider/wiki/Features#convention-over-configuration).
+
+```java
+TBD
+```
 
 
 Change ```@DataProvider``` location
