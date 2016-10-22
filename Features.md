@@ -131,7 +131,7 @@ For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machi
 You can also use ```List<Object>``` if you only have a single parameter test method.
 
 *Since:* [v1.12.0](./../releases/tag/v1.12.0)
-You can use any subclass of ```Iterable``` instead of only ```List``` for the inner and outer type. Also ```Object``` is no longer necessary as element type. You can use anything, e.g. bounded and wildcard type parameters.
+You can use any subclass of ```Iterable``` instead of only ```List``` for the inner and outer type. Also ```Object``` is no longer necessary as element type. You can use anything as type checking is done once converting to the desired parameter types.
 
 ```groovy
 import static org.assertj.core.api.Assertions.assertThat
@@ -170,7 +170,7 @@ Custom dataprovider method resolvers
 ------------------------------------
 
 *Since:* [v1.12.0](./../releases/tag/v1.12.0)
-The ability to provide custom resolvers to find proper dataprovider methods is added. The current logic was moved to ```DefaultDataProviderMethodResolver``` which is the used default implementation. This means the code is fully compatible with any version. See sections [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location) and [Convention over configuration](/TNG/junit-dataprovider/wiki/Features#convention-over-configuration).
+The ability to provide custom resolvers to find proper dataprovider methods is added. The current logic was moved to ```DefaultDataProviderMethodResolver``` which is the used default implementation. This means the code is fully backwards compatible. See also sections [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location) and [Convention over configuration](/TNG/junit-dataprovider/wiki/Features#convention-over-configuration) for its features. In addition junit-dataprovider is enabled to return multiple dataprovider methods. 
 
 ```java
 TBD
