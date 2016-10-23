@@ -1,6 +1,4 @@
-Below you can find code examples for all supported features. You can find most of the code examples below and a lot further in 
-* [DataProviderJavaAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/DataProviderJavaAcceptanceTest.java) and [StringDataProvider.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/StringDataProvider.java), as well as
-* [DataProviderGroovyAcceptanceTest.groovy](/TNG/junit-dataprovider/blob/master/src/test/groovy/com/tngtech/test/java/junit/dataprovider/DataProviderGroovyAcceptanceTest.groovy).
+Below you can find code examples for all supported features. Browsing the integration tests you can find even more examples. Please have a look at the corresponding packages for [Java](/TNG/junit-dataprovider/tree/issue70-customizable-dataprovider-method-resolver/src/integTest/java/com/tngtech/test/java/junit/dataprovider) and [Groovy](/TNG/junit-dataprovider/tree/issue70-customizable-dataprovider-method-resolver/src/integTest/groovy/com/tngtech/test/java/junit/dataprovider) integration tests.
 
 
 Array syntax
@@ -120,7 +118,7 @@ You can also use the ```String``` syntax in a separate ```@DataProvider``` metho
 This feature is inspired by [JUnitParams](https://github.com/Pragmatists/JUnitParams) and [@janschaefer](/janschaefer).
 
 
-### List syntax
+### Iterable syntax
 
 *Since:* [v1.6.0](./../releases/tag/v1.6.0)
 For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machine) which have native ```List``` support, you can use junit-dataprovider's ```List``` syntax.
@@ -131,7 +129,7 @@ For other languages on the [JVM](http://de.wikipedia.org/wiki/Java_Virtual_Machi
 You can also use ```List<Object>``` if you only have a single parameter test method.
 
 *Since:* [v1.12.0](./../releases/tag/v1.12.0)
-You can use any subclass of ```Iterable``` instead of only ```List``` for the inner and outer type. Also ```Object``` is no longer necessary as element type. You can use anything as type checking is done once converting to the desired parameter types.
+You can use any subclass of ```Iterable``` instead of only ```List``` for the inner and outer type. Be aware, though, that the order of the inner ```Iterable``` is important, so ```Set``` might not be a good choice. Also ```Object``` is no longer necessary as element type. You can use anything as type checking is done once converting to the desired parameter types.
 
 ```groovy
 import static org.assertj.core.api.Assertions.assertThat
@@ -173,9 +171,93 @@ Custom dataprovider method resolvers
 The ability to provide custom resolvers to find proper dataprovider methods is added. The current logic was moved to ```DefaultDataProviderMethodResolver``` which is the used default implementation. This means the code is fully backwards compatible. See also sections [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location) and [Convention over configuration](/TNG/junit-dataprovider/wiki/Features#convention-over-configuration) for its features. In addition junit-dataprovider is enabled to return multiple dataprovider methods. 
 
 ```java
-TBD
+    /**
+     * {@link DataProviderMethodResolver} which returns all dataproviders which start with the name of the {@code testMethod}.
+     */
+    private static class DataProviderStartWithTestMethodNameResolver extends DefaultDataProviderMethodResolver {
+        @Override
+        protected List<FrameworkMethod> findDataProviderMethods(List<TestClass> locations, String testMethodName, String useDataProviderValue) {
+            List<FrameworkMethod> result = new ArrayList<FrameworkMethod>();
+            for (TestClass location : locations) {
+                List<FrameworkMethod> dataProviderMethods = location.getAnnotatedMethods(DataProvider.class);
+                for (FrameworkMethod dataProviderMethod : dataProviderMethods) {
+                    if (dataProviderMethod.getName().startsWith(testMethodName)) {
+                        result.add(dataProviderMethod);
+                    }
+                }
+            }
+            return result;
+        }
+    }
+
+    private static AtomicInteger counter;
+
+    @BeforeClass
+    public static void setupClass() {
+        counter = new AtomicInteger(0);
+    }
+
+    @AfterClass
+    public static void tearDownClass() {
+        assertThat(counter.get()).isEqualTo(6);
+    }
+
+    @DataProvider
+    public static Object[][] testNumberOne() {
+        // @formatter:off
+        return new Object[][] {
+            { (byte) 1 },
+        };
+        // @formatter:on
+    }
+
+    @DataProvider
+    public static Object[][] testNumberTwo() {
+        // @formatter:off
+        return new Object[][] {
+            { 2 },
+            { Integer.valueOf(3) }
+        };
+        // @formatter:on
+    }
+
+    @DataProvider
+    public static Set<Number> testNumberThree() {
+        Set<Number> result = new LinkedHashSet<Number>();
+        result.add(4);
+        result.add(5L);
+        result.add(6.0);
+        return result;
+    }
+
+    @Test
+    @UseDataProvider(resolver = DataProviderStartWithTestMethodNameResolver.class)
+    public void testNumber(Number number) {
+        // When:
+        int count = counter.incrementAndGet();
+
+        // Then:
+        assertThat(count).isEqualTo(number.intValue());
+    }
 ```
 
+For full code, see https://github.com/TNG/junit-dataprovider/blob/master/src/integTest/java/com/tngtech/test/java/junit/dataprovider/DataProviderResolverAcceptanceTest.java
+
+This would produce the following output:
+
+```xml
+<testsuite name="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2016-10-23T10:29:01" hostname="asc-latitude" time="0.147">
+    <properties/>
+    <testcase name="testNumber[0: 1]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.145"/>
+    <testcase name="testNumber[0: 2]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
+    <testcase name="testNumber[1: 3]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
+    <testcase name="testNumber[0: 4]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.001"/>
+    <testcase name="testNumber[1: 5]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
+    <testcase name="testNumber[2: 6.0]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
+    <system-out></system-out>
+    <system-err></system-err>
+</testsuite>
+```
 
 Change ```@DataProvider``` location
 -----------------------------------
