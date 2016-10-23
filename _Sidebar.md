@@ -11,7 +11,7 @@
 * [Features](/TNG/junit-dataprovider/wiki/Features)
     * [Array syntax](/TNG/junit-dataprovider/wiki/Features#array-syntax)
     * [String syntax](/TNG/junit-dataprovider/wiki/Features#string-syntax)
-    * [List syntax](/TNG/junit-dataprovider/wiki/Features#list-syntax)
+    * [Iterable syntax](/TNG/junit-dataprovider/wiki/Features#iterable-syntax)
     * [Custom dataprovider method resolvers](/TNG/junit-dataprovider/wiki/Features#custom-dataprovider-method-resolvers)
     * [Change ```@DataProvider``` location](/TNG/junit-dataprovider/wiki/Features#change-dataprovider-location)
     * [Varargs support](/TNG/junit-dataprovider/wiki/Features#varargs-support)
