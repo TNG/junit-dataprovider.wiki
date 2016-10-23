@@ -243,21 +243,19 @@ The ability to provide custom resolvers to find proper dataprovider methods is a
 
 For full code, see https://github.com/TNG/junit-dataprovider/blob/master/src/integTest/java/com/tngtech/test/java/junit/dataprovider/DataProviderResolverAcceptanceTest.java
 
-This would produce the following output:
+This would produce the following test result:
 
 ```xml
-<testsuite name="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2016-10-23T10:29:01" hostname="asc-latitude" time="0.147">
-    <properties/>
-    <testcase name="testNumber[0: 1]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.145"/>
-    <testcase name="testNumber[0: 2]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
-    <testcase name="testNumber[1: 3]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
-    <testcase name="testNumber[0: 4]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.001"/>
-    <testcase name="testNumber[1: 5]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
-    <testcase name="testNumber[2: 6.0]" classname="com.tngtech.test.java.junit.dataprovider.DataProviderResolverAcceptanceTest" time="0.0"/>
-    <system-out></system-out>
-    <system-err></system-err>
-</testsuite>
+    <testcase name="testNumber[0: 1]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.145"/>
+    <testcase name="testNumber[0: 2]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.0"/>
+    <testcase name="testNumber[1: 3]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.0"/>
+    <testcase name="testNumber[0: 4]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.001"/>
+    <testcase name="testNumber[1: 5]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.0"/>
+    <testcase name="testNumber[2: 6.0]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.0"/>
 ```
+
+Please note that currently the numbering is reset for every dataprovider method, i.e. it starts three times from zero with three dataproviders. If this causes problems for you, please do not hesitate to open an issue [here](https://github.com/TNG/junit-dataprovider/issues).
+
 
 Change ```@DataProvider``` location
 -----------------------------------
@@ -436,20 +434,20 @@ But be aware of using this feature, as it may break the following other features
     // ...
 ```
 
-The result in ```[...]/TEST-com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest.xml``` would look like:
+The results would look like:
 
 ```xml
-  <testcase name="testMultiply: 0 * 0 == 0"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.058"/>
-  <testcase name="testMultiply: -1 * 0 == 0"  classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: 0 * 1 == 0"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: 1 * 1 == 1"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: 1 * -1 == -1" classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.001"/>
-  <testcase name="testMultiply: -1 * -1 == 1" classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: 1 * 2 == 2"   classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: -1 * 2 == -2" classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: -1 * -2 == 2" classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: -1 * -2 == 2" classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.0"/>
-  <testcase name="testMultiply: 6 * 7 == 42"  classname="com.tngtech.test.java.junit.dataprovider.DataProviderJavaAcceptanceTest" time="0.001"/>
+  <testcase name="testMultiply: 0 * 0 == 0"   classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.058"/>
+  <testcase name="testMultiply: -1 * 0 == 0"  classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: 0 * 1 == 0"   classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: 1 * 1 == 1"   classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: 1 * -1 == -1" classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.001"/>
+  <testcase name="testMultiply: -1 * -1 == 1" classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: 1 * 2 == 2"   classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: -1 * 2 == -2" classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: -1 * -2 == 2" classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: -1 * -2 == 2" classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.0"/>
+  <testcase name="testMultiply: 6 * 7 == 42"  classname="com.tngtech.java.junit.dataprovider.TestNameFormatterTest" time="0.001"/>
 ```
 
 For more information about the default placeholders, see [DataProvider.java](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProvider.java).
