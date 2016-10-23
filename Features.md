@@ -241,9 +241,7 @@ The ability to provide custom resolvers to find proper dataprovider methods is a
     }
 ```
 
-For full code, see https://github.com/TNG/junit-dataprovider/blob/master/src/integTest/java/com/tngtech/test/java/junit/dataprovider/DataProviderResolverAcceptanceTest.java
-
-This would produce the following test result:
+For a full code example, see [DataProviderResolverAcceptanceTest.java](https://github.com/TNG/junit-dataprovider/blob/master/src/integTest/java/com/tngtech/test/java/junit/dataprovider/DataProviderResolverAcceptanceTest.java). Please also note that this is not the best test case as it depends on the order of the found dataprovider methods. But it works as a good enough demonstration, producing the following test result:
 
 ```xml
 <testcase name="testNumber[0: 1]" classname="com.tngtech.java.junit.dataprovider.ResolverTest" time="0.145"/>
