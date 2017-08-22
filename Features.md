@@ -608,6 +608,56 @@ If ```@UseDataProvider``` does not provide an explicitly given ```value()``` the
 * ```@DataProvider``` annotated method whereby additional prefix ```dataProvider``` or ```data``` is given. Also the first letter of the original test method name is uppercased, e.g. ```shouldReturnTwoForOnePlusOne``` could correspond to ```dataProviderShouldReturnTwoForOnePlusOne```.
 
 
+
+
+Kotlin support
+--------------
+
+You can just add a `@JvmStatic` annotation to the companion object function containing the dataprovider data and it plays nicely :-)
+
+Here is a complete example:
+
+```
+import com.tngtech.java.junit.dataprovider.DataProvider
+import com.tngtech.java.junit.dataprovider.DataProviderRunner
+import com.tngtech.java.junit.dataprovider.DataProviders.`$$`
+import com.tngtech.java.junit.dataprovider.DataProviders.`$`
+import com.tngtech.java.junit.dataprovider.UseDataProvider
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(DataProviderRunner::class)
+class DataTest {
+
+    companion object {
+        @DataProvider
+        @JvmStatic
+        fun testRelativeAngleProvider(): Array<Array<Any>> = `$$`(
+                // @formatter:off
+            `$`( 0,  0,  0),
+
+            `$`( 0,  1,  1),
+            `$`( 1,  0,  1),
+            `$`( 1,  1,  2),
+
+            `$`( 0, -1, -1),
+            `$`(-1,  0, -1),
+            `$`(-1, -1, -2),
+
+            `$`( 1, -1,  0),
+            `$`(-1,  2,  1)
+            // @formatter:on
+        )
+    }
+
+    @Test
+    @UseDataProvider(value = "testRelativeAngleProvider")
+    fun testRelativeAngles(a: Int, b: Int, c: Int) {
+        assert(a + b == c);
+    }
+}
+``` 
+
 OSGi compatible ```MANIFEST.MF```
 ---------------------------------
 
