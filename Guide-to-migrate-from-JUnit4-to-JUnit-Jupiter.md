@@ -84,7 +84,7 @@ called [core][]. This base dependency is completely independent from any other f
       [here](https://github.com/TNG/junit-dataprovider/blob/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/converter)
       and use constructor `DataProviderInvocationContextProvider(Class, DataConverter)` with your custom `DataConverter` instead
 
-##### Custom `ObjectArrayConverter`, `SingleArgConverter` or `StringConverter`
+##### Custom `*Converter`
 
 * A custom `*Converter` can be provided
     * via `@DataProvider` annotation,
@@ -96,14 +96,14 @@ called [core][]. This base dependency is completely independent from any other f
 
 ###### Custom `ObjectArrayConverter`
 
-`ObjectArrayConverter` is moved to [core][] package
-[com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+* `ObjectArrayConverter` is moved to [core][] package
+  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
 ###### Custom `SingleArgConverter`
 
-`SingleArgConverter` is moved to [core][] package
-[com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+* `SingleArgConverter` is moved to [core][] package
+  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
 ###### Custom `StringConverter`
