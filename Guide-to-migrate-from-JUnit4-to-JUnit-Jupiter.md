@@ -77,7 +77,7 @@ called [core][]. This base dependency is completely independent from any other f
 
 #### Custom converter
 
-##### `DataConverter`
+##### Custom `DataConverter`
 
 * A custom `DataConverter` can be used by creating a custom (meta) annotation
     * As a starting point you can use `CustomConverterDataProviderExtension` from
@@ -94,19 +94,19 @@ called [core][]. This base dependency is completely independent from any other f
   [here](https://github.com/TNG/junit-dataprovider/blob/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/converter).
 
 
-###### `ObjectArrayConverter`
+###### Custom `ObjectArrayConverter`
 
 `ObjectArrayConverter` is moved to [core][] package
 [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
-###### `SingleArgConverter`
+###### Custom `SingleArgConverter`
 
 `SingleArgConverter` is moved to [core][] package
 [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
-###### `StringConverter`
+###### Custom `StringConverter`
 
 * `StringConverter` is moved to [core][] package
   [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
