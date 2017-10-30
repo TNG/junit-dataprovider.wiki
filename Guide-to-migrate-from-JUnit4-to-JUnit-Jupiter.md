@@ -7,9 +7,10 @@ Publishing [junit5-dataprovider-extension](https://github.com/aburmeis/junit5-da
 [aburmeis](https://github.com/aburmeis) created a lightweight library to use JUnit dataprovider as JUnit5 extension.
 
 
-### JUnit Jupiters `@TestTemplate`
+JUnit Jupiters `@TestTemplate`
+------------------------------
 
-#### Dependencies
+### Dependencies
 
 * Replace test dependency `org.junit:junit` with `org.junit.jupiter:junit-jupiter-engine`
     * Hint: Currently thinking about only using `org.junit.jupiter:junit-jupiter-api` with lack of
@@ -19,7 +20,7 @@ Publishing [junit5-dataprovider-extension](https://github.com/aburmeis/junit5-da
 * Replace test dependency `com.tngtech.java:junit-dataprovider` with
   `com.tngtech.junit.dataprovider:junit-jupiter-dataprovider`
 
-#### Test code
+### Test code
 
 * JUnit dataprovider annotations are moved from `com.tngtech.java.junit.dataprovider` to `com.tngtech.junit.dataprovider`
 
@@ -44,12 +45,12 @@ Publishing [junit5-dataprovider-extension](https://github.com/aburmeis/junit5-da
     * Note: `%p` is only deprecated but not removed yet
 
 
-#### Framework code
+### Framework code
 
 Generally, I have refactored the common features out of the JUnit4 code and moved it to a common transitive depencency
 called [core][]. This base dependency is completely independent from any other framework.
 
-##### Custom resolver
+#### Custom resolver
 
 * Complete resolvers code is completely refactored and resides in [core][] package
   [com.tngtech.junit.dataprovider.resolver](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/resolver)
@@ -62,7 +63,7 @@ called [core][]. This base dependency is completely independent from any other f
   [JUnit Jupiter][]s `AnnotationSupport` and / or `ReflectionSupport` instead
 
 
-##### Custom placeholder
+#### Custom placeholder
 
 * Placeholders reside in [core][] package
   [com.tngtech.junit.dataprovider.placeholder](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/placeholder)
@@ -74,16 +75,16 @@ called [core][]. This base dependency is completely independent from any other f
     * Method `formatAll(Object[])` is changed to `formatAll(List<Object>)`
 
 
-##### Custom converter
+#### Custom converter
 
-###### `DataConverter`
+##### `DataConverter`
 
 * A custom `DataConverter` can be used by creating a custom (meta) annotation
     * As a starting point you can use `CustomConverterDataProviderExtension` from
       [here](https://github.com/TNG/junit-dataprovider/blob/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/converter)
       and use constructor `DataProviderInvocationContextProvider(Class, DataConverter)` with your custom `DataConverter` instead
 
-###### Custom `ObjectArrayConverter`, `SingleArgConverter` or `StringConverter`
+##### Custom `ObjectArrayConverter`, `SingleArgConverter` or `StringConverter`
 
 * A custom `*Converter` can be provided
     * via `@DataProvider` annotation,
@@ -92,11 +93,20 @@ called [core][]. This base dependency is completely independent from any other f
 * Examples and starting points can be found
   [here](https://github.com/TNG/junit-dataprovider/blob/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/converter).
 
-* `ObjectArrayConverter` is moved to [core][] package
-  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
-* `SingleArgConverter` is moved to [core][] package
-  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+###### `ObjectArrayConverter`
+
+`ObjectArrayConverter` is moved to [core][] package
+[com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+
+
+###### `SingleArgConverter`
+
+`SingleArgConverter` is moved to [core][] package
+[com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+
+
+###### `StringConverter`
 
 * `StringConverter` is moved to [core][] package
   [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
@@ -104,7 +114,7 @@ called [core][]. This base dependency is completely independent from any other f
     * `@DataProvider` parameters are replaced with `ConverterContext` to be independent from a concrete implementation
 
 
-##### Custom `TestGenerator` and `TestValidator`
+#### Custom `TestGenerator` and `TestValidator`
 
 * Removed `TestGenerator` and put the logic to `AbstractDataProviderInvocationContextProvider` and `UseDataProviderInvocationContextProvider`
     * `protected TestGenerator#generateExplodedTestMethodsFor(...)` --> no pendant available as [JUnit Jupiter][] behaves completely different
@@ -114,7 +124,7 @@ called [core][]. This base dependency is completely independent from any other f
 * Removed `TestValidator` entirely to adapt to [JUnit Jupiter][] behavior which does not validate test cases beforehand
 
 
-#### Behavioral changes / new features
+### Behavioral changes / new features
 
 * JUnit dataprovider methods must no longer be `public` (same as test methods in [JUnit Jupiter][]
 * JUnit dataprovider methods must no longer be `static` if and only if class is annotated with
@@ -129,9 +139,11 @@ called [core][]. This base dependency is completely independent from any other f
 * TODO is there more?
 
 
-### JUnit Jupiters `@ParameterizedTest`
+JUnit Jupiters `@ParameterizedTest`
+-----------------------------------
 
 TODO this section
+
 
 
 [v2.0]: https://github.com/TNG/junit-dataprovider/releases/tag/v2.0
