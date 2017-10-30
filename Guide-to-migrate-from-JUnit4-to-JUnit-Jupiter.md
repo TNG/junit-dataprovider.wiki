@@ -1,6 +1,3 @@
-How to migrate from JUnit4 to JUnit Jupiter
--------------------------------------------
-
 [JUnit Jupiter][] is supported from Version [v2.0][]. This guide helps you to migrate from [JUnit4][] dataprovider to
 [JUnit Jupiter][]. JUnit dataprovider [v2.0][] provides two different implementations how to use it with JUnit5.
 Either directly use it with [JUnit Jupiter][]s `@TestTemplate` mechanism or use the JUnit dataprovider extensions
