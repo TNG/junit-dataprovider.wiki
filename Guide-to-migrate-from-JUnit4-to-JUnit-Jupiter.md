@@ -13,6 +13,8 @@ Disclaimer
 
 Neither of the following approaches currently support additional test method parameters, e.g. `TestInfo` as `DataConverter` and `*Converter` classes check for same size of parameters and arguments. This is not trivial to implement such that I first concentrate on providing a [JUnit Jupiter][] supporting version at all.
 
+Supported [JUnit Jupiter][] and [JUnit Jupiter Parameterized Tests][] versions are `5.0.0-M6`, `5.0.0-RC2`,
+`5.0.0-RC3`, `5.0.0` and `5.0.1`.
 
 Choose your target approach
 ---------------------------
