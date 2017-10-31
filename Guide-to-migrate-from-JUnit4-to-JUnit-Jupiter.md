@@ -3,12 +3,36 @@
 Either directly use it with [JUnit Jupiter][]s `@TestTemplate` mechanism or use the JUnit dataprovider extensions
 based on [Parameterized Tests](http://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests).
 
-Publishing [junit5-dataprovider-extension](https://github.com/aburmeis/junit5-dataprovider-extension)
-[aburmeis](https://github.com/aburmeis) created a lightweight library to use JUnit dataprovider as JUnit5 extension.
+Generally, in since [v2.0] JUnit dataprovider is greatly refactored in order to reuse the generic features of the
+JUnit4 implementation. Therefore a new, common and transitive dependency called [core][] was introduced. This base dependency is completely independent from any framework or library.
+
+Choose your target approach
+---------------------------
+
+There are three different approaches for using JUnit dataprovider with [JUnit Jupiter][]:
+
+1. JUnit Jupiters `@TestTemplate`
+    * Full JUnit4 dataprovider replacement containing all features based on [JUnit Jupiter][]s engine
+    * Moderate migration path supporting meta-annotations very well to provide custom, composed annotations
+    * For more details, see [below](#junit-jupiters-testtemplate))
+2. JUnit Jupiters `@ParameterizedTest`
+    * JUnit4 dataprovider replacement based on [JUnit Jupiter][]s "dataprovider" approach
+    * Biggest migration effort and lacks of some features but integrates well with further features of parameterized tests
+    * For more details, see [below](#junit-jupiters-parameterizedtest))
+3. [JUnit5 Dataprovider Extension](junit5-dataprovider-extension)
+    * Lightweight approach with minimalistic migration introduced by [aburmeis](https://github.com/aburmeis), see [junit5-dataprovider-extension](https://github.com/aburmeis/junit5-dataprovider-extension).
+    * Still requires JUnit4 on the classpath.
 
 
 JUnit Jupiters `@TestTemplate`
 ------------------------------
+
+### Examples
+
+All examples can be found as integration / acceptance tests in
+[junit-jupiter](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter)s package
+[`com.tngtech.test.junit.dataprovider`](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider).
+
 
 ### Dependencies
 
@@ -53,7 +77,7 @@ called [core][]. This base dependency is completely independent from any other f
 #### Custom resolver
 
 * Complete resolvers code is completely refactored and resides in [core][] package
-  [com.tngtech.junit.dataprovider.resolver](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/resolver)
+  [`com.tngtech.junit.dataprovider.resolver`](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/resolver)
   now.
 * `ResolverStrategy` was moved to separate class
 * Usage of [JUnit4][]s `FrameworkMethod` was replaced with Javas `Method`
@@ -66,7 +90,7 @@ called [core][]. This base dependency is completely independent from any other f
 #### Custom placeholder
 
 * Placeholders reside in [core][] package
-  [com.tngtech.junit.dataprovider.placeholder](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/placeholder)
+  [`com.tngtech.junit.dataprovider.placeholder`](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/placeholder)
   now.
 * `Placeholders` class to customize used placeholders is removed in favor of creating custom (meta) annotations
     * An example can be found
@@ -97,19 +121,19 @@ called [core][]. This base dependency is completely independent from any other f
 ###### Custom `ObjectArrayConverter`
 
 * `ObjectArrayConverter` is moved to [core][] package
-  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+  [`com.tngtech.junit.dataprovider.convert`](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
 ###### Custom `SingleArgConverter`
 
 * `SingleArgConverter` is moved to [core][] package
-  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+  [`com.tngtech.junit.dataprovider.convert`](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
 
 
 ###### Custom `StringConverter`
 
 * `StringConverter` is moved to [core][] package
-  [com.tngtech.junit.dataprovider.convert](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
+  [`com.tngtech.junit.dataprovider.convert`](https://github.com/TNG/junit-dataprovider/tree/master/core/src/main/java/com/tngtech/junit/dataprovider/convert)
   and refactored
     * `@DataProvider` parameters are replaced with `ConverterContext` to be independent from a concrete implementation
 
