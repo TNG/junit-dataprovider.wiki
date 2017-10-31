@@ -148,7 +148,11 @@ called [core][]. This base dependency is completely independent from any other f
 * Removed `TestValidator` entirely to adapt to [JUnit Jupiter][] behavior which does not validate test cases beforehand
 
 
-### Behavioral changes / new features
+### New features and behavioral changes
+
+* TODO is there more?
+
+#### New features
 
 * JUnit dataprovider methods must no longer be `public` (same as test methods in [JUnit Jupiter][]
 * JUnit dataprovider methods must no longer be `static` if and only if class is annotated with
@@ -158,9 +162,11 @@ called [core][]. This base dependency is completely independent from any other f
 * JUnit dataprovider annotation can be used as meta-annotations to be able to create custom composed annotations
     * Examples: [meta acceptance test](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/meta)
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-meta-annotations)
+
+#### Behavioral changes
+
 * Default format of a dataprovider test has changed to `[%i: %a[0..-1]]` without method (`%m`) prefix
     * Reason: [JUnit Jupiter][] already provides grouping tests by test method by default
-* TODO is there more?
 
 
 JUnit Jupiters `@ParameterizedTest`
