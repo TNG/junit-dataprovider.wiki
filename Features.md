@@ -481,26 +481,27 @@ public class StripParameterLengthPlaceholder extends ParameterPlaceholder {
 ```
 
 ```java
-    @BeforeClass
-    public static void setup() {
+    // Note: is only called before test initialization in Runner's constructor if at least one "external"
+    // dataprovider (= static method) exists
+    static {
         Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));
-    }
-    
-    @AfterClass
-    public static void teardown() {
-        Placeholders.reset();
+    }    
+
+    @DataProvider
+    public static String[] dataProviderEqualsIgnoreCase() {
+        // @formatter:off
+        return new String[] {
+                "veryVeryLongMethodNameWhichMustBeStripped,                                      null, false",
+                "veryVeryLongMethodNameWhichMustBeStripped,                                          , false",
+                "veryVeryLongMethodNameWhichMustBeStripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
+                "veryverylongmethodnamewhichmustbestripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
+                "veryVeryLongMethodNameWhichMustBeStripped, veryverylongmethodnamewhichmustbestripped,  true",
+        };
+        // @formatter:on
     }
 
     @Test
-    // @formatter:off
-    @DataProvider({
-        "veryVeryLongMethodNameWhichMustBeStripped,                                      null, false",
-        "veryVeryLongMethodNameWhichMustBeStripped,                                          , false",
-        "veryVeryLongMethodNameWhichMustBeStripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
-        "veryverylongmethodnamewhichmustbestripped, veryVeryLongMethodNameWhichMustBeStripped,  true",
-        "veryVeryLongMethodNameWhichMustBeStripped, veryverylongmethodnamewhichmustbestripped,  true"
-    })
-    // @formatter:on
+    @UseDataProvider
     public void testEqualsIgnoreCase(String methodName1, String methodName2, boolean expected) {
         // Expected:
         assertThat(methodName1.equalsIgnoreCase(methodName2)).isEqualTo(expected);
@@ -508,8 +509,6 @@ public class StripParameterLengthPlaceholder extends ParameterPlaceholder {
 ```
 
 For the full example, see [CustomPlaceholderAcceptanceTest.java](/TNG/junit-dataprovider/blob/master/src/test/java/com/tngtech/test/java/junit/dataprovider/CustomPlaceholderAcceptanceTest.java).
-
-*Note:* If you want to globally add ```Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));```, you can better do it within a static initializer in a test base class.
 
 
 Access ```FrameworkMethod``` in ```@DataProvider```
