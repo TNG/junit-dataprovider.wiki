@@ -11,8 +11,6 @@ JUnit4 implementation. Therefore a new, common and transitive dependency called 
 Disclaimer
 ----------
 
-Neither of the following approaches currently support additional test method parameters, e.g. `TestInfo` as `DataConverter` and `*Converter` classes check for same size of parameters and arguments. This is not trivial to implement such that I first concentrate on providing a [JUnit Jupiter][] supporting version at all.
-
 Supported [JUnit Jupiter][] and [JUnit Jupiter Parameterized Tests][] versions are `5.0.0-M6`, `5.0.0-RC2`,
 `5.0.0-RC3`, `5.0.0` and `5.0.1`.
 
@@ -175,6 +173,9 @@ All examples can be found as integration / acceptance tests in
 * JUnit dataprovider annotation can be used as meta-annotations to be able to create custom composed annotations
     * Examples: [meta acceptance test](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/meta)
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-meta-annotations)
+* Test methods used with JUnit dataprovider can now have additional test method parameters according to  `ParameterResolver` extensions, e.g. `TestInfo`
+    * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-dependency-injection)
+
 
 #### Behavioral changes
 
@@ -312,6 +313,8 @@ All examples can be found as integration / acceptance tests in [junit-jupiter-pa
 * JUnit dataprovider annotation can be used as meta-annotations to be able to create custom composed annotations
     * Examples: [meta acceptance test](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/meta)
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-meta-annotations)
+* Test methods used with JUnit dataprovider can now have additional test method parameters according to  `ParameterResolver` extensions, e.g. `TestInfo`
+    * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-dependency-injection)
 
 
 #### Missing features
