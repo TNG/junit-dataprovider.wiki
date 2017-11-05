@@ -174,6 +174,7 @@ All examples can be found as integration / acceptance tests in
     * Examples: [meta acceptance test](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/meta)
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-meta-annotations)
 * Test methods used with JUnit dataprovider can now have additional test method parameters according to  `ParameterResolver` extensions, e.g. `TestInfo`
+    * Note: This does not work for test methods having a varargs parameter
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-dependency-injection)
 
 
@@ -314,6 +315,7 @@ All examples can be found as integration / acceptance tests in [junit-jupiter-pa
     * Examples: [meta acceptance test](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params/src/integTest/java/com/tngtech/test/junit/dataprovider/custom/meta)
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-meta-annotations)
 * Test methods used with JUnit dataprovider can now have additional test method parameters according to  `ParameterResolver` extensions, e.g. `TestInfo`
+    * Note: This does not work for test methods having a varargs parameter
     * JUnit Jupter [documentation](http://junit.org/junit5/docs/current/user-guide/#writing-tests-dependency-injection)
 
 
