@@ -1,12 +1,5 @@
 * [Migration from v1 to v2](#migration-from-v1-to-v2)
-    * [Migration from v1 to v2 staying with JUnit4](#migration-from-v1-to-v2-staying-with-junit4)
-    * [Migration from v1 to v2 and from JUnit4 to JUnit Jupiter](#migration-from-v1-to-v2-and-from-junit4-to-junit-jupiter)
-    * [Migration from v1 to v2 and from JUnit4 to JUnit Jupiter Parameterized Tests](#migration-from-v1-to-v2-and-from-junit4-to-junit-jupiter-parameterized-tests)
-
 * [Migration to JUnit5](#migration-to-junit5)
-    * [Migration to JUnit Jupiter (requires at least v2)](#migration-to-junit-jupiter)
-    * [Migration to JUnit Jupiter Parameterized Tests (requires at least v2)](#migration-to-junit-jupiter-parameterized-tests)
-    * [JUnit5 Dataprovider Extension (external library)](#junit5-dataprovider-extension-external-library)
 
 
 Migration from v1 to v2
@@ -45,7 +38,7 @@ There are three different approaches for using JUnit dataprovider with [JUnit5][
 * See [detailed migration information](./wiki/Migration-from-JUnit4-to-JUnit-Jupiter)
 
 
-### Migration-to-JUnit-Jupiter-Parameterized-Tests
+### Migration to JUnit Jupiter Parameterized Tests
 
 * Requires JUnit dataprovider [v2.0][]
 * Based on JUnit Jupiters `@ParameterizedTest`
