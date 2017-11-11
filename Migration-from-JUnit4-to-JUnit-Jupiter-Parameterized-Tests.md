@@ -5,7 +5,7 @@ JUnit Jupiters `@ParameterizedTest`
 
 ### Examples
 
-All examples can be found as integration / acceptance tests in [junit-jupiter-params](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params)s package [`com.tngtech.test.junit.dataprovider`](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params/src/integTest/java/com/tngtech/test/junit/dataprovider).
+All examples can be found as integration / acceptance tests in [junit-jupiter-params](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params)'s package [`com.tngtech.test.junit.dataprovider`](https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params/src/integTest/java/com/tngtech/test/junit/dataprovider).
 
 ### Dependencies
 
