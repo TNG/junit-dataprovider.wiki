@@ -1,9 +1,11 @@
-DataProvider for Dependency Injection Frameworks
-================================================
+JUnit4 DataProvider for Dependency Injection Frameworks
+=======================================================
+
 To use the junit-dataprovider's ```@DataProvider``` in integration tests you need to extend the runners that manage the containers.
 
-DataProvider for CDI
---------------------
+
+JUnit4 DataProvider for CDI
+---------------------------
 Simply copy the source code of [```DataProviderRunner.java```](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) into your project and rename it to something like ```CdiDataProviderRunner.java``` and then replace ```BlockJUnit4ClassRunner``` with ```CdiRunner```, i.e., write
 ```java
 public class CdiDataProviderRunner extends CdiRunner
@@ -11,8 +13,8 @@ public class CdiDataProviderRunner extends CdiRunner
 
 This was tested and works for the basic use cases with junit-dataprovider [v1.10.0](https://github.com/TNG/junit-dataprovider/releases/tag/v1.10.0) and cdi-unit [v3.1.3](https://github.com/BrynCooke/cdi-unit/releases/tag/cdi-unit-parent-3.1.3). You are welcome to report working/non-working combinations.
 
-DataProvider for Spring Integration Testing
--------------------------------------------
+JUnit4 DataProvider for Spring Integration Testing
+--------------------------------------------------
 
 To use the junit-dataprovider together with Spring integration testing, i.e. tests
 which have to run with the SpringJUnit4ClassRunner, you need to create a new JUnit runner similar to
