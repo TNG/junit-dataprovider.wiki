@@ -8,7 +8,7 @@
     * [Requirements](/TNG/junit-dataprovider/wiki/Getting-started#requirements)
     * [Download](/TNG/junit-dataprovider/wiki/Getting-started#download)
     * [Usage](/TNG/junit-dataprovider/wiki/Getting-started#usage)
-* [Migration guides](/wiki/Migration-guides)
+* [Migration guides](/TNG/junit-dataprovider/wiki/Migration-guides)
     * [Migration from v1 to v2](/TNG/junit-dataprovider/wiki/Migration-guides#migration-from-v1-to-v2)
     * [Migration to JUnit5](/TNG/junit-dataprovider/wiki/Migration-guides#migration-to-junit5)
 * [Features](/TNG/junit-dataprovider/wiki/Features)
