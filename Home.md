@@ -23,6 +23,7 @@ For more information, see the following links or sidebar:
 
 * [Motivation, Distinction and FAQs](./Motivation,-Distinction-and-FAQs)
 * [Getting started](./Getting-started)
+* [Migration guides](./Migration-guides)
 * [Features](./Features)
 * [Tips and Tricks](./Tips-and-Tricks)
 * [Release Notes](../releases)
