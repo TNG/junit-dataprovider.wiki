@@ -1,24 +1,27 @@
-#### What is the advantage compared to [JUnit Theories][]?
+JUnit dataprovider was created to improve writing data-driven test cases using [JUnit4][]. The [JUnit5][] support added in [v2.0](../../releases/v2.0) was a logical step for providing native support for [JUnit5][] adopters as well as extending the already enhanced [JUnit5][] possibilities even further.
 
-> Test cases for [JUnit Theories][] are built from all data points whose type matches
+
+#### What is the advantage compared to [JUnit4 Theories][]?
+
+> Test cases for [JUnit4 Theories][] are built from all data points whose type matches
 > the method's argument – or even the cross product of all matching data points,
 > if the method takes several arguments. The junit-dataprovider, however, addresses
 > another use case: Its test cases may consist of multiple parameters that belong together,
 > which may contain test input values and/or expected values to assert the result.
-> Furthermore, a test method using [JUnit Theories][] fails or succeeds entirely (for all
+> Furthermore, a test method using [JUnit4 Theories][] fails or succeeds entirely (for all
 > data points), on the contrary the junit-dataprovider considers each row of the data provider
 > as standalone test case.
 
 
-#### Why can I not use [JUnit Theories][] and data points containing [DTO][]s for test cases?
+#### Why can I not use [JUnit4 Theories][] and data points containing [DTO][]s for test cases?
 
-> Of course, this is also a possible way to use [JUnit Theories][], constructing DTOs for
+> Of course, this is also a possible way to use [JUnit4 Theories][], constructing DTOs for
 > every single data point causes a lot of [boiler plate](http://en.wikipedia.org/wiki/Boilerplate_%28text%29)
 > code and inconvenience. This is AFAIK also the case when you use the ParameterSupplier
-> feature of [JUnit Theories][], where you additionally need a custom Annotation and a class...
+> feature of [JUnit4 Theories][], where you additionally need a custom Annotation and a class...
 
 
-#### But why does [JUnit][] not support data providers?
+#### But why does [JUnit4][] not support data providers?
 
 > They do, having another name for it, tough, just see [Parameterized][].
 > The advantage of this concept is surely that it is completely
@@ -27,7 +30,7 @@
 > The tests of a single unit (i.e. class) have to be divided into different classes,
 > which need to be maintained (renamed, moved etc.) separately.
 > Furthermore, [Parameterized][] tests (even if there are more than a single test method within
-> one test class) can only be executed altogether for a test class. A junit dataprovider test, though,
+> one test class) can only be executed altogether for a test class. A JUnit dataprovider test, though,
 > can be executed independent on test method level (even if the same data provider is reused for
 > more than one test method).
 
@@ -51,11 +54,12 @@
 > believes accessing data of a test class instance is possible.
 
 *Note*: ```@ClassRule``` are currently not executed before the static ```@DataProvider``` method because of problems
-due to internal [JUnit][] implementation which is different to the implementation for ```@BeforeClass```.
+due to internal [JUnit4][] implementation which is different to the implementation for ```@BeforeClass```.
 
 
-[JUnit]: https://github.com/junit-team/junit
-[JUnit Theories]: https://github.com/junit-team/junit/wiki/Theories
+[JUnit4]: http://junit.org/junit4/
+[JUnit5]: http://junit.org/junit5/
+[JUnit4 Theories]: https://github.com/junit-team/junit/wiki/Theories
 [DTO]: http://en.wikipedia.org/wiki/Data_transfer_object
 [Parameterized]: https://github.com/junit-team/junit/wiki/Parameterized-tests
 [Eclipse]: http://eclipse.org/
