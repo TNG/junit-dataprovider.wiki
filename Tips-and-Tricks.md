@@ -6,7 +6,7 @@ To use the junit-dataprovider's ```@DataProvider``` in integration tests you nee
 
 JUnit4 DataProvider for CDI
 ---------------------------
-Simply copy the source code of [```DataProviderRunner.java```](/TNG/junit-dataprovider/blob/master/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) into your project and rename it to something like ```CdiDataProviderRunner.java``` and then replace ```BlockJUnit4ClassRunner``` with ```CdiRunner```, i.e., write
+Simply copy the source code of [```DataProviderRunner.java```](/TNG/junit-dataprovider/blob/master/junit4/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) into your project and rename it to something like ```CdiDataProviderRunner.java``` and then replace ```BlockJUnit4ClassRunner``` with ```CdiRunner```, i.e., write
 ```java
 public class CdiDataProviderRunner extends CdiRunner
 ```
@@ -29,7 +29,7 @@ public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
 
 ### Since [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
-This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/spring-acceptance-test/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
+This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/spring-acceptance-test/junit4/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
 
 ### Before [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
