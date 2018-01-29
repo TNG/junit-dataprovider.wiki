@@ -521,6 +521,8 @@ Access ```FrameworkMethod``` in ```@DataProvider```
 
 *Since:* [v1.8.0](./../releases/tag/v1.8.0)
 
+The `cache` option on `@DataProvider` was introduced with [v2.2](./../releases/tag/v2.2). Before that the default was equivalent to `cache = true` such that the reuse of dynamic dataproviders was not optimal.
+
 ```java
     @Retention(RetentionPolicy.RUNTIME)
     @Target(ElementType.METHOD)
@@ -535,7 +537,7 @@ Access ```FrameworkMethod``` in ```@DataProvider```
         String value();
     }
 
-    @DataProvider
+    @DataProvider(cache = false)
     public static Object[][] loadFromExternalFile(FrameworkMethod testMethod) {
         String testDataFile = testMethod.getAnnotation(ExternalFile.class).value();
         // Load the data from the external file here ...
@@ -551,7 +553,7 @@ Access ```FrameworkMethod``` in ```@DataProvider```
     }
 ```
 
-Thanks to [@barancev](/barancev) for the pull request ([#28](/TNG/junit-dataprovider/pull/28)).
+Thanks to [@barancev](/barancev) for the pull request ([#28](/TNG/junit-dataprovider/pull/28)) for parameters to dataproviders and to [@weiro-9-w7](/weiro-9-w7) for addressing the caching problems ([#105](/TNG/junit-dataprovider/pull/105)).
 
 
 Utility methods
