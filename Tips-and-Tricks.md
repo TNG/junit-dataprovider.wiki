@@ -29,7 +29,7 @@ public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
 
 ### Since [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
-This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/spring-acceptance-test/junit4/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
+This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/junit4-spring-acceptance-test/junit4/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
 
 ### Before [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
