@@ -27,6 +27,8 @@ public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
 }
 ```
 
+**Note:** This requires JUnit 4.12, see [SpringJUnit4ClassRunner](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/test/context/junit4/SpringJUnit4ClassRunner.html).
+
 ### Since [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
 This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/junit4-spring-acceptance-test/junit4/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
