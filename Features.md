@@ -406,7 +406,9 @@ If you want to customize the test method names because they are too long or shou
 | ```%m```    | _testIsEmptyString_                                            | Simple name of test method (= [Method#getName()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#getName%28%29)) |
 | ```%cm```   | _com.tngtech.test .java.junit.dataprovider .DataProviderJavaAcceptanceTest .testIsEmptyString(java.lang.String)_                                          | Complete signature of test method (= [Method#toString()](http://docs.oracle.com/javase/7/docs/api/java/lang/reflect/Method.html#toString%28%29)) |
 | ```%i```    | _13_                                                           | Index of the dataprovider test of current test method (starting at ```0```}). Useful to generate unique method descriptions. |
-| ```%p[x]``` | _test, <null>, 4_                                              | Subscripting all parameters by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number parameters from the beginning or negative (starting from ```-1``` and decrement) to number parameters from the end. |
+| ```%a[x]``` | _test, <null>, 4_                                              | Subscripting all arguments by positive or negative index (e.g. ```1```) and range (```0..-2```). All indices may either be positive (starting at ```0``` and increment) to number arguments from the beginning or negative (starting from ```-1``` and decrement) to number arguments from the end. |
+| ```%na[x]``` | _arg0=test, arg1=<null>, arg2=4_                              | Subscripting all named arguments as `a[x]` does but prefixes arguments with parameter names. |
+| ```%p[x]``` | _test, <null>, 4_                                              | Same as `%a[x]`. |
 
 But be aware of using this feature, as it may break the following other features:
 * Running all tests for one dataprovider (in various IDEs) and jumping to a test method by double-clicking it (in [Eclipse](http://eclipse.org/)) does only work if the custom ```@DataProvider#format()``` starts with the test method name (= ```%m```) followed by a character which is not a valid java identifier, e.g. ```" "```, ```"["```, ```"("```, ```":"```, or ```"-"```.
@@ -414,6 +416,35 @@ But be aware of using this feature, as it may break the following other features
 
 ```java
     // ...
+
+    static class PlusTestNameFormatter implements DataProviderTestNameFormatter {
+        @Override
+        public String format(Method testMethod, int invocationIndex, List<Object> arguments) {
+            return String.format("%s: %2d + %2d = %2d", testMethod.getName(), arguments.get(0), arguments.get(1),
+                    arguments.get(2));
+        }
+    }
+
+    @DataProvider(formatter = PlusTestNameFormatter.class)
+    static Object[][] dataProviderPlus() {
+        // @formatter:off
+        return new Object[][] {
+            {  0,  0,  0 },
+            { -1,  0, -1 },
+            {  0,  1,  1 },
+            {  1,  1,  2 },
+            {  1, -1,  0 },
+            { -1, -1, -2 },
+        };
+        // @formatter:on
+    }
+
+    @Test
+    @UseDataProvider
+    void testPlus(int a, int b, int expected) {
+        // Expect:
+        assertThat(a + b).isEqualTo(expected);
+    }
 
     @DataProvider(format = "%m: %p[0] * %p[1] == %p[2]")
     public static Object[][] dataProviderMultiply() {
