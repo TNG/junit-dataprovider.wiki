@@ -394,9 +394,10 @@ Varargs support
 Customize test method name
 --------------------------
 
-*Since:* [v1.9.0](./../releases/tag/v1.9.0)
+* `@DataProvider`s `formatter()` *since:* [v2.3](./../releases/tag/v2.3)
+* `@DataProvider`s `format()` *since:* [v1.9.0](./../releases/tag/v1.9.0)
 
-If you want to customize the test method names because they are too long or should fit a special need for later parsing, you can do this easily by customizing ```@DataProvider```s ```format()```. The following placeholders are provided by default (also see [com.tngtech.java.junit.dataprovider.internal.placeholder](/TNG/junit-dataprovider/tree/master/src/main/java/com/tngtech/java/junit/dataprovider/internal/placeholder):
+If you want to customize the test method names because they are too long or should fit a special need for later parsing, you can do this easily by customizing `@DataProvider`s `formatter()`. By default `DataProviderPlaceholderFormatter` is used. This falls back on the origin mechansim via ```@DataProvider```s ```format()```. The following placeholders are provided by default (also see [com.tngtech.java.junit.dataprovider.internal.placeholder](/TNG/junit-dataprovider/tree/master/src/main/java/com/tngtech/java/junit/dataprovider/internal/placeholder):
 
 | Placeholder | Example                                                        | Description                      |
 |:-----------:|:---------------------------------------------------------------|:---------------------------------| 
