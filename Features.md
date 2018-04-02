@@ -1,4 +1,4 @@
-**TODO provide features of JUnit5 (see [Migration guides](./wiki/Migration-guides) for now). Sorry for the inconvenience.**
+***Disclaimer:* JUnit5 provides almost all of the features listed below with a little different syntax. For details see [Migration guides](./wiki/Migration-guides).
 
 ----
 
