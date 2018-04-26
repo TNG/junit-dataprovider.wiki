@@ -13,11 +13,20 @@ public class CdiDataProviderRunner extends CdiRunner
 
 This was tested and works for the basic use cases with junit-dataprovider [v1.10.0](https://github.com/TNG/junit-dataprovider/releases/tag/v1.10.0) and cdi-unit [v3.1.3](https://github.com/BrynCooke/cdi-unit/releases/tag/cdi-unit-parent-3.1.3). You are welcome to report working/non-working combinations.
 
-JUnit4 DataProvider for Spring Integration Testing
---------------------------------------------------
+JUnit4 DataProvider for [Spring Testing](https://docs.spring.io/spring/docs/current/spring-framework-reference/testing.html)
+------------------------------------------------------------------------------------------------------------------------------------
 
-To use the junit-dataprovider together with Spring integration testing, i.e. tests
-which have to run with the SpringJUnit4ClassRunner, you need to create a new JUnit runner similar to
+### Since Spring version 4.2 
+
+Spring introduced two JUnit rules that supports features of the [Spring TestContext Framework](https://docs.spring.io/spring/docs/current/spring-framework-reference/testing.html#testcontext-framework) in standard JUnit4 tests by means of the [TestContextManager](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/test/context/TestContextManager.html) and associated support classes and annotations.
+
+* [SpringClassRule](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/test/context/junit4/rules/SpringClassRule.html)
+* [SpringMethodRule](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/test/context/junit4/rules/SpringMethodRule.html)
+
+### Before Spring version 4.2 
+
+To use the junit-dataprovider together with older [Spring][] integration testing, i.e. tests
+which have to run with the [SpringJUnit4ClassRunner](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/test/context/junit4/SpringJUnit4ClassRunner.html), you need to create a new JUnit runner similar to
 
 ```java
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
@@ -29,11 +38,11 @@ public class DataProviderRunnerWithSpring extends SpringJUnit4ClassRunner {
 
 **Note:** This requires JUnit 4.12, see [SpringJUnit4ClassRunner](https://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/test/context/junit4/SpringJUnit4ClassRunner.html).
 
-### Since [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
+#### Since JUnit dataprovider [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
 This is all what is required, see example integration test in package [com.tngtech.test.java.junit.dataprovider.spring](/TNG/junit-dataprovider/tree/junit4-spring-acceptance-test/junit4/src/integTest/java/com/tngtech/test/java/junit/dataprovider/spring).
 
-### Before [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
+#### Before JUnit dataprovider [v1.10.4](/TNG/junit-dataprovider/releases/tag/v1.10.4)
 
 The body of this class is identical with
 [DataProviderRunner.java](/TNG/junit-dataprovider/blob/v1.10.3/src/main/java/com/tngtech/java/junit/dataprovider/DataProviderRunner.java) but needs a small hack to work for version [v1.10.3](/TNG/junit-dataprovider/releases/tag/v1.10.3) and smaller. Without any modification a ```NullPointerException``` is thrown in 
@@ -91,3 +100,4 @@ This workaround results in ```org.springframework.test.context.support.AbstractT
 this should be acceptable in most cases.
 
 [JUnit]: http://junit.org/
+[Spring]: http://spring.io/
