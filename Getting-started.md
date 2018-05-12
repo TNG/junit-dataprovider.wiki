@@ -1,4 +1,4 @@
-**TODO provide features of JUnit5 (see [Migration guides](./wiki/Migration-guides) for now). Sorry for the inconvenience.**
+**TODO** provide features of **JUnit5** (see [Migration guides](./wiki/Migration-guides) for now). Sorry for the inconvenience.
 
 ----
 
@@ -6,11 +6,52 @@
 Requirements
 -----------
 
-The [junit-dataprovider][] requires a [JVM][]-compatible development environment, such as [Java][], [Groovy][], [Scala][], ... 
+The [junit-dataprovider][] requires a [JVM][]-compatible development environment, such as [Java][], [Groovy][], [Scala][], ... and you have to provide [JUnit][].
 
-Furthermore, you have to provide [JUnit][] in version 4.8.2+ or [JUnit][] Jupiter / Jupiter Params 5.0.0+ as dependency (see [junit-dep-4.8.2](http://search.maven.org/#artifactdetails|junit|junit-dep|4.8.2|jar)
-/ [junit-4.8.2](http://search.maven.org/#artifactdetails|junit|junit|4.8.2|jar)) or [junit-jupiter-5.0.0](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.junit.jupiter%22)). 
-If you are using a previous version and cannot upgrade, please let us know by opening an issue [here](../issues/new).
+### junit-dataprovider 1.*
+
+* [1.0.0][] to [1.13.1][] 
+* compatible with [JUnit][] [4.8.2][] [4.9][], [4.10][], [4.11][] and [4.12][] on [JVM][] 5.0 and above.
+
+### junit-dataprovider 2.*
+
+* since [2.0][]
+* compatible with JUnit4 (JVM 5.0 and above) and JUnit5 (JVM 8 and above)
+
+#### JUnit4
+
+* since [2.0][]
+* [junit4-dataprovider][]
+* still compatible with [JUnit][] [4.8.2][] to [4.12][] on [JVM][] 5.0 and above
+
+#### JUnit5
+
+* since [2.0][]
+* [junit-jupiter-dataprovider][] 
+  * compatible with [JUnit-Jupiter][] [5.0.0][] and above on [JVM][] 8 and above
+* [junit-jupiter-params-dataprovider][] 
+  * compatible with [JUnit-Jupiter Parameterized Tests][] [5.0.0][] and above on [JVM][] 8 and above
+
+For concrete JUnit5 versions, see [release notes](https://junit.org/junit5/docs/current/release-notes/index.html#release-notes).
+
+[1.0.0]: https://github.com/TNG/junit-dataprovider/releases/tag/v1.0.0
+[1.13.1]: https://github.com/TNG/junit-dataprovider/releases/tag/v1.13.1
+[2.0]: https://github.com/TNG/junit-dataprovider/releases/tag/v2.0
+
+[4.8.2]: http://search.maven.org/#artifactdetails|junit|junit-dep|4.8.2|jar
+[4.9]: http://search.maven.org/#artifactdetails|junit|junit-dep|4.9|jar
+[4.10]: http://search.maven.org/#artifactdetails|junit|junit-dep|4.10|jar
+[4.11]: http://search.maven.org/#artifactdetails|junit|junit-dep|4.11|jar
+[4.12]: http://search.maven.org/#artifactdetails|junit|junit|4.12|jar
+
+[5.0.0]: http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.junit.jupiter%22%20AND%20v%3A%225.0.0%22
+
+[junit4-dataprovider]: https://github.com/TNG/junit-dataprovider/tree/master/junit4
+[junit-jupiter-dataprovider]: https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter
+[junit-jupiter-params-dataprovider]: https://github.com/TNG/junit-dataprovider/tree/master/junit-jupiter-params
+
+[JUnit-Jupiter]: https://junit.org/junit5/docs/current/user-guide/#dependency-metadata-junit-jupiter
+[JUnit-Jupiter Parameterized Tests]: https://junit.org/junit5/docs/current/user-guide/#writing-tests-parameterized-tests
 
 Download
 --------
