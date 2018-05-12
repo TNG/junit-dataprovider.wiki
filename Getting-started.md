@@ -8,9 +8,8 @@ Requirements
 
 The [junit-dataprovider][] requires a [JVM][]-compatible development environment, such as [Java][], [Groovy][], [Scala][], ... 
 
-Furthermore, you have to provide [JUnit][] in version 4.8.2+ / 5.0.0+ as dependency (see
-[junit-dep-4.8.2](http://search.maven.org/#artifactdetails|junit|junit-dep|4.8.2|jar)
-/ [junit-4.8.2](http://search.maven.org/#artifactdetails|junit|junit|4.8.2|jar)) / [junit-4.8.2](http://search.maven.org/#artifactdetails|junit|junit|5.0.0|jar)). 
+Furthermore, you have to provide [JUnit][] in version 4.8.2+ or [JUnit][] Jupiter / Jupiter Params 5.0.0+ as dependency (see [junit-dep-4.8.2](http://search.maven.org/#artifactdetails|junit|junit-dep|4.8.2|jar)
+/ [junit-4.8.2](http://search.maven.org/#artifactdetails|junit|junit|4.8.2|jar)) or [junit-jupiter-5.0.0](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.junit.jupiter%22)). 
 If you are using a previous version and cannot upgrade, please let us know by opening an issue [here](../issues/new).
 
 Download
