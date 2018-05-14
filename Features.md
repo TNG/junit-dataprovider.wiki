@@ -520,13 +520,14 @@ public class StripParameterLengthPlaceholder extends ParameterPlaceholder {
 ```
 
 ```java
-    // Note: is only called before test initialization in Runner's constructor if at least one "external"
-    // dataprovider (= static method) exists
-    static {
-        Placeholders.all().add(0, new StripParameterLengthPlaceholder(10));
-    }    
+    public static class StripParameterLengthPlaceholderFormatter extends DataProviderPlaceholderFormatter {
 
-    @DataProvider
+        public StripParameterLengthPlaceholderFormatter(String nameFormat) {
+            super(nameFormat, new StripParameterLengthPlaceholder(10));
+        }
+    }
+
+    @DataProvider(formatter = StripParameterLengthPlaceholderFormatter.class)
     public static String[] dataProviderEqualsIgnoreCase() {
         // @formatter:off
         return new String[] {
