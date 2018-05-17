@@ -22,7 +22,7 @@ The [junit-dataprovider][] requires a [JVM][]-compatible development environment
 
 * since [2.0][]
 * [junit4-dataprovider][]
-* still compatible with [JUnit][] [4.8.2][] to [4.12][] on [JVM][] 6 and above
+* still compatible with [JUnit][] [4.10][] to [4.12][] on [JVM][] 6 and above
 
 #### JUnit5
 
