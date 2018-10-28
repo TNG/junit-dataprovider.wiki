@@ -99,7 +99,7 @@ The simplest solution is to comment out ```statement.evaluate();```, which obvio
 This workaround results in ```org.springframework.test.context.support.AbstractTestExecutionListener.beforeTestClass(TestContext)``` to never be called. As the default implementation of this method does not contain any operations, 
 this should be acceptable in most cases.
 
-Some people claimed that above guide is not working for them, see e.g. https://github.com/TNG/junit-dataprovider/issues/79#issuecomment-433690927 but claim https://www.lenar.io/junit-dataprovider-with-spring-example/ to be working.
+Note: Some people claimed that above guide is not working for them, see e.g. https://github.com/TNG/junit-dataprovider/issues/79#issuecomment-433690927 but claim https://www.lenar.io/junit-dataprovider-with-spring-example/ to be working.
 
 [JUnit]: http://junit.org/
 [Spring]: http://spring.io/
