@@ -354,7 +354,7 @@ Varargs support
 *Since:* [v1.9.2](./../releases/tag/v1.9.2)
 *Until:* [v1.10.3](./../releases/tag/v1.10.3)
 
-**!!!Breaking change!!!** if you use the results of a @BeforeClass method within a dataprovider method in [v1.10.4](./../releases/tag/v1.10.4) removing the ```@BeforeClass``` support again, as there were various complains, see #49 and #64.
+**!!!Breaking change!!!** if you use the results of a @BeforeClass method within a dataprovider method in [v1.10.4](./../releases/tag/v1.10.4) removing the ```@BeforeClass``` support again, as there were various complains, see [#49](https://github.com/TNG/junit-dataprovider/issues/49) and [#64](https://github.com/TNG/junit-dataprovider/issues/).
 
 ~~All static ```@BeforeClass``` setup methods are executed before any ```@DataProvider``` such that all static fields can be prepared in these test setup methods and smoothly accessed within ```@DataProvider``` methods:~~
 ```java
