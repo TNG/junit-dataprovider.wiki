@@ -14,12 +14,13 @@ Migration from v1 to v2
 
 ### Migration from v1 to v2 and from JUnit4 to JUnit Jupiter
 
-* See [detailed migration information](./wiki/Migration-from-JUnit4-to-JUnit-Jupiter)
+* See [detailed migration information](./Migration-from-JUnit4-to-JUnit-Jupiter)
 
 
 ### Migration from v1 to v2 and from JUnit4 to JUnit Jupiter Parameterized Tests
 
-* See [detailed migration information](./wiki/Migration-from-JUnit4-to-JUnit-Jupiter-Parameterized-Tests)
+* See [detailed migration information](./Migration-from-JUnit4-to-JUnit-Jupiter-Parameterized-Tests)
+
 
 
 Migration to JUnit5
@@ -35,7 +36,7 @@ There are three different approaches for using JUnit dataprovider with [JUnit5][
 * Moderate migration path
 * Supporting meta-annotations very well to provide custom, composed annotations
 * For more details, see [below](#junit-jupiters-testtemplate))
-* See [detailed migration information](./wiki/Migration-from-JUnit4-to-JUnit-Jupiter)
+* See [detailed migration information](./Migration-from-JUnit4-to-JUnit-Jupiter)
 
 
 ### Migration to JUnit Jupiter Parameterized Tests
@@ -48,7 +49,7 @@ There are three different approaches for using JUnit dataprovider with [JUnit5][
 * [JUnit Jupiter Parameterized Tests][] already contains the basic features of JUnit dataprovider natively
   (even if they are implemented differently)
 * For more details, see [below](#junit-jupiters-parameterizedtest))
-* See [detailed migration information](./wiki/Migration-from-JUnit4-to-JUnit-Jupiter-Parameterized-Tests)
+* See [detailed migration information](./Migration-from-JUnit4-to-JUnit-Jupiter-Parameterized-Tests)
 
 
 ### JUnit5 Dataprovider Extension (external library)
