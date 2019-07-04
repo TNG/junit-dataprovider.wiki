@@ -1,1 +1,27 @@
-TODO
+
+Module `junit-jupiter*`
+=======================
+
+| junit-jupiter*-dataprovider | JUnit Jupiter          |  Java    |
+| --------------------------- | ---------------------- | -------- |
+| `2.0` to `2.4`              | `5.0.0-M6` to `5.3.2`  | `>= 1.8` |
+| >= `2.5`                    | >= `5.4.0`             | `>= 1.8` |
+
+
+Module `junit4`
+===============
+
+| junit-dataprovider |   JUnit    |  Java    |
+| ------------------ | ---------- | -------- |
+| `1.*`              | `>= 4.8.2` | `>= 1.6` |
+| `2.*`              | `>= 4.10`  | `>= 1.6` |
+
+Note: The Maven coordinates change from `com.tngtech.java:junit-dataprovider:1.*` from ``com.tngtech:junit4-dataprovider:2.*`.
+
+
+Module `core`
+===============
+
+| junit-dataprovider-core |    JUnit   |  Java    |
+| ----------------------- | ---------- | -------- |
+| `2.*`                   | n/a        | `>= 1.6` |
