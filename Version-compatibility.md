@@ -1,6 +1,6 @@
 
 Module `junit-jupiter*`
-=======================
+-----------------------
 
 | junit-jupiter*-dataprovider | JUnit Jupiter          |  Java    |
 | --------------------------- | ---------------------- | -------- |
@@ -10,7 +10,7 @@ Module `junit-jupiter*`
 
 
 Module `junit4`
-===============
+---------------
 
 | junit-dataprovider |   JUnit    |  Java    |
 | ------------------ | ---------- | -------- |
@@ -21,7 +21,7 @@ Note: The Maven coordinates change from `com.tngtech.java:junit-dataprovider:1.*
 
 
 Module `core`
-===============
+-------------
 
 | junit-dataprovider-core |    JUnit   |  Java    |
 | ----------------------- | ---------- | -------- |
