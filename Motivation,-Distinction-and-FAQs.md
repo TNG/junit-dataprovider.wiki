@@ -37,7 +37,7 @@ JUnit dataprovider was created to improve writing data-driven test cases using [
 
 #### Is it possible to execute a junit-dataprovider test method for a single test data row?
 
-> Unfortunately this is not possible directly expect if the other test data rows are commented out
+> Unfortunately this is not possible directly except if the other test data rows are commented out
 > in the source code. The rerun of a single test data row, though, is working, if e.g. in [Eclipse][]
 > you right click the test to be executed and choose run/debug.
 
