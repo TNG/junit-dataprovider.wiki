@@ -76,7 +76,7 @@ repositories {
 dependencies {
     // ...
     testCompile group: 'junit', name: 'junit', version: '4.12'
-    testCompile group: 'com.tngtech.java', name: 'junit-dataprovider', version: '1.10.0'
+    testCompile group: 'com.tngtech', name: 'junit4-dataprovider', version: '2.6'
     // ...
 }
 ```
@@ -95,9 +95,9 @@ dependencies {
             <scope>test</scope>
         </dependency>
         <dependency>
-            <groupId>com.tngtech.java</groupId>
-            <artifactId>junit-dataprovider</artifactId>
-            <version>1.10.0</version>
+            <groupId>com.tngtech</groupId>
+            <artifactId>junit4-dataprovider</artifactId>
+            <version>2.6</version>
             <scope>test</scope>
         </dependency>
         <!-- ... -->
@@ -112,7 +112,7 @@ dependencies {
     <dependencies>
         <!-- ... -->
         <dependency org="junit" name="junit" rev="4.12" />
-        <dependency org="com.tngtech.java" name="junit-dataprovider" rev="1.10.0" />
+        <dependency org="com.tngtech" name="junit4-dataprovider" rev="2.6" />
         <!-- ... -->
     </dependencies>
 ```
