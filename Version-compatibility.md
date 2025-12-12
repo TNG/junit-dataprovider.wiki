@@ -18,7 +18,8 @@ Module `junit4`
 | junit-dataprovider |   JUnit    |  Java    |
 | ------------------ | ---------- | -------- |
 | `1.*`              | `>= 4.8.2` | `>= 1.6` |
-| `2.*`              | `>= 4.10`  | `>= 1.6` |
+| <= `2.10`          | `>= 4.10`  | `>= 1.6` |
+| >= `2.11`          | `>= 4.10`  | `>= 1.8` |
 
 Note: The Maven coordinates change from `com.tngtech.java:junit-dataprovider:1.*` from ``com.tngtech:junit4-dataprovider:2.*`.
 
